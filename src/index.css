@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #121416;
+    color: #e2e2e5;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Site-wide animated gradient background with subtle twinkling light pulse */
+@keyframes gradientDriftA {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.16;
+  }
+  25% {
+    transform: translate3d(-18%, 14%, 0) scale(1.22);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-8%, 22%, 0) scale(1.05);
+    opacity: 0.2;
+  }
+  75% {
+    transform: translate3d(14%, 8%, 0) scale(1.18);
+    opacity: 0.38;
+  }
+}
+
+@keyframes gradientDriftB {
+  0%, 100% {
+    transform: translate3d(0%, 0%, 0) scale(1.05);
+    opacity: 0.15;
+  }
+  30% {
+    transform: translate3d(18%, -16%, 0) scale(1.24);
+    opacity: 0.4;
+  }
+  65% {
+    transform: translate3d(-10%, -8%, 0) scale(0.95);
+    opacity: 0.18;
+  }
+}
+
+@keyframes twinkleBeacon {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.44;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes ambientBgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes lightDanceText {
+  0% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 8px rgba(233, 209, 155, 0.35));
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: drop-shadow(0 0 22px rgba(255, 240, 179, 0.78));
+  }
+  100% {
+    background-position: 0% 50%;
+    filter: drop-shadow(0 0 8px rgba(233, 209, 155, 0.35));
+  }
+}
+
+.ambient-site-bg {
+  background: linear-gradient(125deg, #0b0d0f 0%, #17130c 22%, #0e1116 48%, #19140c 72%, #0b0d0f 100%);
+  background-size: 320% 320%;
+  animation: ambientBgShift 10s ease-in-out infinite;
+}
+
+.ambient-blob-a {
+  animation: gradientDriftA 9s ease-in-out infinite;
+}
+
+.ambient-blob-b {
+  animation: gradientDriftB 11s ease-in-out infinite;
+}
+
+.ambient-twinkle {
+  animation: twinkleBeacon 3.4s ease-in-out infinite;
+}
+
+.zarinxam-light-dance {
+  background: linear-gradient(
+    110deg,
+    #94743E 0%,
+    #E9D19B 22%,
+    #FFF8DC 38%,
+    #FFD97D 52%,
+    #FFF8DC 68%,
+    #d2b477 84%,
+    #94743E 100%
+  );
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lightDanceText 3.4s ease-in-out infinite;
+}
+
+/* Rotating Neon Orbit Border + Inward Click Surge for Add & Finalize Buttons */
+@keyframes neonSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes inwardSurge {
+  0% {
+    opacity: 0.95;
+    transform: scale(1.45);
+  }
+  70% {
+    opacity: 0.55;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+}
+
+.neon-orbit-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 0 18px rgba(233, 209, 155, 0.22);
+}
+
+.neon-orbit-btn::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 220deg,
+    rgba(255, 232, 163, 0.95) 265deg,
+    #fff4cc 295deg,
+    rgba(210, 180, 119, 0.9) 330deg,
+    transparent 360deg
+  );
+  animation: neonSpin 2.6s linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.neon-orbit-btn::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to left, #E9D19B, #d2b477, #94743E);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.neon-orbit-btn .neon-surge-wave {
+  position: absolute;
+  inset: -10px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(255, 250, 224, 0) 20%, rgba(255, 240, 180, 0.95) 68%, rgba(233, 209, 155, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.neon-orbit-btn.surging .neon-surge-wave {
+  animation: inwardSurge 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Zarino Floating Chatbot Rotating Halo */
+.zarino-halo {
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(233, 209, 155, 0.08) 0deg 140deg,
+    #E9D19B 210deg,
+    #fff6d1 260deg,
+    #94743E 320deg,
+    rgba(233, 209, 155, 0.08) 360deg
+  );
+  animation: neonSpin 3s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(233, 209, 155, 0.65));
+  pointer-events: none;
+}
+
+/* Global Click Ripple & Spark Feedback */
+@keyframes clickRippleOut {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@keyframes clickSparkOut {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--spark-angle)) translateY(-24px) scale(0.3);
+  }
+}
+
+.click-ripple {
+  animation: clickRippleOut 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.click-spark {
+  animation: clickSparkOut 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 2.2s linear infinite;
+}
+
+.animate-node-pulse {
+  animation: nodePulse 3s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-glow,
+  .animate-dash-flow,
+  .animate-node-pulse,
+  .ambient-site-bg,
+  .ambient-blob-a,
+  .ambient-blob-b,
+  .ambient-twinkle,
+  .zarinxam-light-dance,
+  .neon-orbit-btn::before,
+  .zarino-halo,
+  .click-ripple,
+  .click-spark {
+    animation: none !important;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1c1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333537;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94743e;
+}
+
+

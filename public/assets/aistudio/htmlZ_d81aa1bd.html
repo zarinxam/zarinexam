@@ -1,0 +1,2692 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>زرین‌اکزم | Zarinxam - مؤسسه آموزشی و مشاوره‌ای پیشرو</title>
+    <meta name="description" content="مؤسسه آموزشی زرین‌اکزم - ارائه خدمات آموزشی و مشاوره تحصیلی با بهترین کیفیت و مناسب‌ترین قیمت">
+    <meta name="keywords" content="مشاوره تحصیلی, آموزش, کنکور, پایان‌نامه, مقاله نویسی, زرین اکزم">
+    <meta name="author" content="زرین‌اکزم">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ========== استایل‌های لودینگ ========== */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1e1e1e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #loading-screen.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .half-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 8px solid transparent;
+            width: 160px;
+            height: 160px;
+            border-top-color: #D4AF37;
+            border-right-color: #D4AF37;
+            animation: spin1 1.2s linear infinite;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .half-circle:nth-child(2) {
+            width: 130px;
+            height: 130px;
+            border-top-color: #C0C0C0;
+            border-right-color: #C0C0C0;
+            animation: spin2 1.5s linear infinite reverse;
+            box-shadow: 0 0 20px rgba(192, 192, 192, 0.2);
+        }
+        @keyframes spin1 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spin2 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+        .loader-center {
+            position: absolute;
+            color: #FFD700;
+            font-size: 3.2rem;
+            font-weight: 800;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            z-index: 10;
+            font-family: 'Vazirmatn', sans-serif;
+            letter-spacing: 2px;
+            animation: pulse-glow 1s ease-in-out infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); transform: scale(1); }
+            100% { text-shadow: 0 0 40px rgba(212, 175, 55, 0.8); transform: scale(1.05); }
+        }
+        .loading-text {
+            margin-top: 20px;
+            color: #C0C0C0;
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            animation: dots 1.8s steps(4) infinite;
+            text-align: center;
+        }
+        .loading-text::after {
+            content: "";
+            display: inline-block;
+            width: 1.2rem;
+            animation: dots-text 1.8s steps(4) infinite;
+        }
+        @keyframes dots-text {
+            0% { content: ""; }
+            25% { content: "."; }
+            50% { content: ".."; }
+            75% { content: "..."; }
+        }
+        .loading-sub {
+            margin-top: 8px;
+            color: #888;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            text-align: center;
+        }
+        .neon-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 0 0 10px #FFD700, 0 0 20px #FFA500, 0 0 40px #FF8C00, 0 0 80px #FF4500;
+            animation: neon-blink 1.5s ease-in-out infinite alternate;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            text-align: center;
+            padding: 0 15px;
+            line-height: 1.4;
+            font-family: 'Vazirmatn', sans-serif;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+        @keyframes neon-blink {
+            0% { opacity: 0.7; text-shadow: 0 0 5px #FFD700, 0 0 10px #FFA500; }
+            100% { opacity: 1; text-shadow: 0 0 20px #FFD700, 0 0 40px #FFA500, 0 0 80px #FF8C00, 0 0 120px #FF4500; }
+        }
+
+        /* ========== استایل‌های اصلی ========== */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #FFD700;
+            --gold-dark: #b8941f;
+            --silver: #C0C0C0;
+            --silver-dark: #a0a0a0;
+            --dark-gray: #2c2c2c;
+            --medium-gray: #444;
+            --light-gray: #e0e0e0;
+            --text-gray: #888;
+            --card-bg: rgba(60, 60, 60, 0.9);
+            --section-bg: rgba(50, 50, 50, 0.9);
+            --highlight-bg: rgba(212, 175, 55, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+        
+        body {
+            background-color: var(--dark-gray);
+            color: var(--light-gray);
+            line-height: 1.8;
+            padding: 20px;
+            background-image: 
+                linear-gradient(rgba(44, 44, 44, 0.95), rgba(44, 44, 44, 0.95)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23333"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23444" stroke-width="1"/></svg>');
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: none;
+            padding: 0 10px;
+        }
+        .container.show {
+            display: block;
+        }
+        
+        /* هدر و پروفایل */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px 15px;
+            background: var(--section-bg);
+            border-radius: 20px;
+            border: 2px solid var(--medium-gray);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(50, 50, 50, 0.95), rgba(60, 60, 60, 0.95));
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--silver), var(--gold));
+        }
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 6px solid var(--gold);
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transition: all 0.4s ease;
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 3rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+        }
+        .profile-img.loaded {
+            background-color: transparent;
+            color: transparent;
+        }
+        .fallback-text {
+            display: block;
+        }
+        .profile-img.loaded .fallback-text {
+            display: none;
+        }
+        .title {
+            color: var(--gold);
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            word-break: break-word;
+        }
+        .subtitle {
+            color: var(--silver);
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-weight: 300;
+            padding: 0 10px;
+            word-break: break-word;
+        }
+        
+        /* بخش‌های متنی */
+        .content-section {
+            margin-bottom: 40px;
+            padding: 30px 15px;
+            background: var(--section-bg);
+            border-radius: 18px;
+            border: 1px solid var(--medium-gray);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .content-section:hover {
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+        .section-main-title {
+            color: var(--gold);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--gold);
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+            word-break: break-word;
+        }
+        .section-main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--silver);
+        }
+        .section-subtitle {
+            color: var(--gold-light);
+            font-size: 1.6rem;
+            margin: 25px 0 15px;
+            font-weight: 600;
+            padding-right: 15px;
+            border-right: 4px solid var(--gold);
+            word-break: break-word;
+        }
+        .section-paragraph {
+            color: var(--light-gray);
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            padding: 0 5px;
+            word-break: break-word;
+        }
+        .highlight-text {
+            color: var(--gold-light);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--highlight-bg);
+            border-radius: 10px;
+            border-right: 4px solid var(--gold);
+            line-height: 1.9;
+            word-break: break-word;
+        }
+        .bold-text {
+            color: var(--silver);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 15px 0;
+            line-height: 1.9;
+            word-break: break-word;
+        }
+        .quote-box {
+            margin: 25px 0;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(192, 192, 192, 0.1));
+            border-radius: 12px;
+            border: 1px solid var(--gold);
+            position: relative;
+            font-style: italic;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            font-family: serif;
+        }
+        .icon-list {
+            list-style: none;
+            margin: 20px 0 25px 20px;
+        }
+        .icon-list li {
+            padding: 12px 0 12px 45px;
+            position: relative;
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            word-break: break-word;
+        }
+        .icon-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+            background: rgba(212, 175, 55, 0.2);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .golden-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin: 30px 0;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(192, 192, 192, 0.05));
+            border-radius: 15px;
+            border: 1px solid var(--gold);
+            position: relative;
+            overflow: hidden;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .golden-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        .star {
+            color: var(--gold-light);
+            margin: 0 5px;
+        }
+        .golden-image {
+            width: 250px;
+            height: 250px;
+            border-radius: 15px;
+            border: 3px solid var(--gold);
+            object-fit: contain;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            z-index: 1;
+            flex-shrink: 0;
+            background-color: rgba(212, 175, 55, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.5rem;
+            padding: 10px;
+            max-width: 100%;
+        }
+        .golden-image.loaded {
+            background-color: transparent;
+            color: transparent;
+        }
+        .golden-image .fallback-text {
+            display: block;
+            font-size: 1rem;
+            text-align: center;
+            padding: 10px;
+        }
+        .golden-image.loaded .fallback-text {
+            display: none;
+        }
+        .golden-content {
+            flex: 1;
+            z-index: 1;
+            min-width: 200px;
+        }
+        .golden-title {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            word-break: break-word;
+        }
+        .golden-text {
+            color: var(--light-gray);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            word-break: break-word;
+        }
+        
+        /* کارت خدمات */
+        .service-section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            background: linear-gradient(90deg, var(--gold), var(--silver));
+            color: var(--dark-gray);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            font-size: 1.7rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+        .service-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px 15px;
+            border: 1px solid var(--medium-gray);
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold);
+        }
+        .service-name {
+            color: var(--gold);
+            font-size: 1.35rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+        .service-price {
+            color: var(--silver);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--medium-gray);
+            word-break: break-word;
+        }
+        .price-value {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        .price-selector {
+            margin: 25px 0;
+            padding: 20px 10px;
+            background: rgba(40, 40, 40, 0.9);
+            border-radius: 12px;
+            border: 1px solid var(--medium-gray);
+            display: none;
+        }
+        .selector-title {
+            text-align: center;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .price-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .price-range-display {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1rem;
+            color: var(--silver);
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border: 1px solid var(--medium-gray);
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .custom-price-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid var(--medium-gray);
+            border-radius: 10px;
+            color: var(--gold-light);
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .custom-price-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .price-steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .price-step {
+            flex: 1;
+            min-width: calc(33.333% - 10px);
+            padding: 12px 5px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--medium-gray);
+            border-radius: 8px;
+            color: var(--silver);
+            font-size: 0.95rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            word-break: break-word;
+        }
+        .price-step:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+        .price-step.selected {
+            background: rgba(212, 175, 55, 0.3);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.2);
+        }
+        .confirm-price-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: linear-gradient(to right, var(--gold), var(--gold-dark));
+            color: var(--dark-gray);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            min-height: 44px;
+        }
+        .confirm-price-btn:hover {
+            background: linear-gradient(to right, var(--gold-dark), #9c7c1a);
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+        }
+        .confirm-price-btn.confirmed {
+            background: linear-gradient(to right, #4CAF50, #2E7D32);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .add-btn, .cancel-btn, .details-btn {
+            flex: 1;
+            padding: 14px 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            min-width: 80px;
+        }
+        .add-btn {
+            background: linear-gradient(to right, var(--gold), var(--gold-dark));
+            color: var(--dark-gray);
+        }
+        .add-btn:hover:not(:disabled) {
+            background: linear-gradient(to right, var(--gold-dark), #9c7c1a);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(212, 175, 55, 0.3);
+        }
+        .add-btn:disabled {
+            background: var(--medium-gray);
+            color: var(--text-gray);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .cancel-btn {
+            background: linear-gradient(to right, #888, #666);
+            color: white;
+        }
+        .cancel-btn:hover {
+            background: linear-gradient(to right, #666, #555);
+            transform: translateY(-3px);
+        }
+        .details-btn {
+            background: linear-gradient(to right, #4a6fa5, #3a5a8a);
+            color: white;
+            margin-top: 10px;
+        }
+        .details-btn:hover {
+            background: linear-gradient(to right, #3a5a8a, #2a4a7a);
+            transform: translateY(-3px);
+        }
+        
+        /* مودال توضیحات */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-content {
+            background: var(--section-bg);
+            margin: 30px auto;
+            padding: 30px 20px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 800px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            animation: modalFadeIn 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gold);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .modal-title {
+            color: var(--gold);
+            font-size: 1.8rem;
+            font-weight: 700;
+            word-break: break-word;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--silver);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .close-modal:hover {
+            color: var(--gold);
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+        .modal-body {
+            color: var(--light-gray);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+        .modal-section {
+            margin-bottom: 25px;
+            padding: 20px 15px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+        }
+        .modal-section-title {
+            color: var(--gold-light);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        
+        /* بخش سفارش و مجموع */
+        .order-section {
+            background: var(--section-bg);
+            border-radius: 20px;
+            padding: 30px 15px;
+            margin-top: 50px;
+            border: 3px solid var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .order-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 60%, rgba(212, 175, 55, 0.05) 100%);
+            pointer-events: none;
+        }
+        .order-title {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            word-break: break-word;
+        }
+        #order-list {
+            min-height: 120px;
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding: 20px 10px;
+            background: rgba(40, 40, 40, 0.9);
+            border-radius: 12px;
+            border: 2px solid var(--medium-gray);
+        }
+        .order-item {
+            padding: 15px 5px;
+            border-bottom: 1px solid var(--medium-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .order-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item-name {
+            color: var(--light-gray);
+            flex: 1;
+            font-size: 1.1rem;
+            word-break: break-word;
+        }
+        .order-item-price {
+            color: var(--gold-light);
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 15px;
+            background: rgba(40, 40, 40, 0.95);
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 2px solid var(--medium-gray);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .total-label {
+            color: var(--silver);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        #total-price {
+            color: var(--gold-light);
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* بخش تماس */
+        .contact-section {
+            background: var(--section-bg);
+            border-radius: 20px;
+            padding: 35px 15px;
+            margin-top: 50px;
+            text-align: center;
+            border: 2px solid var(--medium-gray);
+            position: relative;
+            overflow: hidden;
+        }
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--silver));
+        }
+        .contact-title {
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+        .contact-text {
+            color: var(--silver);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            word-break: break-word;
+        }
+        .contact-icons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        .contact-icon {
+            color: var(--silver);
+            font-size: 2rem;
+            transition: all 0.3s;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--medium-gray);
+            text-decoration: none;
+        }
+        .contact-icon:hover {
+            color: var(--gold);
+            transform: scale(1.15);
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* فوتر */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px 20px;
+            color: var(--text-gray);
+            font-size: 1rem;
+            border-top: 2px solid var(--medium-gray);
+            position: relative;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            right: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .footer-signature {
+            color: var(--gold);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 20px 0;
+            line-height: 1.8;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            word-break: break-word;
+        }
+        .footer-signature span {
+            display: block;
+            margin: 10px 0;
+        }
+        .vip-badge {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: var(--dark-gray);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-right: 8px;
+            display: inline-block;
+            box-shadow: 0 3px 8px rgba(212, 175, 55, 0.3);
+        }
+        .new-badge {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-right: 8px;
+            display: inline-block;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--medium-gray);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+            border-radius: 6px;
+            border: 2px solid var(--medium-gray);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+        }
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .image-placeholder {
+            background: linear-gradient(45deg, rgba(212, 175, 55, 0.2), rgba(192, 192, 192, 0.1));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            height: 100%;
+        }
+        .placeholder-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        .placeholder-text {
+            color: var(--silver);
+            font-size: 1rem;
+        }
+        .golden-text, .section-paragraph, .modal-body {
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+        input, select, textarea {
+            font-size: 16px;
+        }
+        
+        /* استایل اطلاعیه تخفیف */
+        .discount-banner {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(192, 192, 192, 0.15));
+            border: 3px solid var(--gold);
+            border-radius: 16px;
+            padding: 25px 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .discount-banner::before {
+            content: '🔥';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 4rem;
+            opacity: 0.15;
+            transform: rotate(-15deg);
+        }
+        .discount-banner h3 {
+            color: var(--gold-light);
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            word-break: break-word;
+        }
+        .discount-banner p {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            margin: 8px 0;
+            line-height: 1.9;
+            word-break: break-word;
+        }
+        .discount-banner .highlight-discount {
+            color: #FF6B6B;
+            font-weight: bold;
+            font-size: 1.4rem;
+            background: rgba(255, 107, 107, 0.15);
+            padding: 0 12px;
+            border-radius: 8px;
+        }
+        .discount-banner .limited {
+            color: #FF6B6B;
+            font-weight: 800;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #aa8888;
+            margin-left: 8px;
+            font-size: 0.95rem;
+        }
+        .new-price {
+            color: #FF6B6B;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .discount-tag {
+            background: #FF6B6B;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-right: 8px;
+            display: inline-block;
+            font-weight: 700;
+        }
+
+        /* ========== استایل بخش تیم ========== */
+        .team-section {
+            margin: 50px 0;
+            padding: 30px 0;
+            background: linear-gradient(145deg, rgba(7, 18, 41, 0.95), rgba(7, 18, 41, 0.85));
+            border-radius: 30px;
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        .team-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(0, 255, 200, 0.03), transparent 70%);
+            pointer-events: none;
+        }
+        .team-header {
+            text-align: center;
+            padding: 0 15px 30px;
+        }
+        .team-header h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 255, 200, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            word-break: break-word;
+        }
+        .team-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            font-weight: 300;
+            word-break: break-word;
+        }
+        .team-header h2 span {
+            background: linear-gradient(135deg, #00f5d4, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gallery-wrapper {
+            position: relative;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+        .gallery-track {
+            display: flex;
+            gap: 20px;
+            padding: 10px 15px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            cursor: grab;
+            scrollbar-width: none;
+        }
+        .gallery-track::-webkit-scrollbar {
+            display: none;
+        }
+        .gallery-track.dragging {
+            cursor: grabbing;
+            scroll-behavior: auto;
+        }
+        .team-card {
+            flex: 0 0 240px;
+            height: 240px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 10px;
+            text-align: center;
+            transform: rotate(0deg) scale(1);
+        }
+        .team-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(0, 255, 200, 0.2), transparent 50%, rgba(0, 200, 255, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .team-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 255, 200, 0.15);
+            border-color: rgba(0, 255, 200, 0.3);
+        }
+        .team-card .card-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(0, 255, 200, 0.4);
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.15);
+            background: #0a1a2f;
+            transition: all 0.4s;
+            margin-bottom: 12px;
+            flex-shrink: 0;
+        }
+        .team-card .card-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 4px 0 2px;
+            word-break: break-word;
+        }
+        .team-card .card-prof {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 300;
+            word-break: break-word;
+        }
+        .chevron-container {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        .chevron {
+            color: rgba(0, 255, 200, 0.8);
+            font-size: 1.2rem;
+            line-height: 0.6;
+            transform: translateY(0);
+            opacity: 0;
+            animation: chevronUp 2s ease-in-out infinite;
+        }
+        .chevron:nth-child(1) { animation-delay: 0s; }
+        .chevron:nth-child(2) { animation-delay: 0.4s; }
+        .chevron:nth-child(3) { animation-delay: 0.8s; }
+        @keyframes chevronUp {
+            0% { opacity: 0; transform: translateY(8px); }
+            30% { opacity: 1; transform: translateY(0); }
+            60% { opacity: 1; transform: translateY(-4px); }
+            100% { opacity: 0; transform: translateY(-12px); }
+        }
+
+        /* پنل پروفایل */
+        .profile-panel-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-sizing: border-box;
+        }
+        .profile-panel-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+        .profile-panel {
+            background: linear-gradient(145deg, #0a1a2f, #071229);
+            border-radius: 32px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 35px 20px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 255, 200, 0.05);
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            transform: translateY(40px) scale(0.96);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            opacity: 0;
+            position: relative;
+        }
+        .profile-panel-overlay.active .profile-panel {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .panel-close {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+        .panel-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(90deg);
+        }
+        .panel-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .panel-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(0, 255, 200, 0.4);
+            box-shadow: 0 0 40px rgba(0, 255, 200, 0.2);
+            background: #0a1a2f;
+            margin-bottom: 16px;
+            flex-shrink: 0;
+        }
+        .panel-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 2px;
+            word-break: break-word;
+        }
+        .panel-title {
+            font-size: 1.1rem;
+            color: rgba(0, 255, 200, 0.8);
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .panel-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 25px;
+            margin: 12px 0 18px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .panel-meta span i {
+            margin-left: 6px;
+            color: rgba(0, 255, 200, 0.5);
+        }
+        .panel-bio {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            line-height: 1.9;
+            text-align: justify;
+            padding: 0 5px;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+        .panel-slogan {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #00f5d4;
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(0, 255, 200, 0.06);
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0 auto 20px;
+            border: 1px solid rgba(0, 255, 200, 0.1);
+            word-break: break-word;
+        }
+        .gauges-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .gauge-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 16px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .gauge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .gauge-label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .gauge-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #00f5d4;
+        }
+        .gauge-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gauge-fill {
+            height: 100%;
+            border-radius: 20px;
+            width: 0%;
+            background: linear-gradient(90deg, #00d4ff, #00f5d4);
+            transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.2);
+        }
+
+        /* بخش آمار */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin: 45px 0 20px;
+        }
+        .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 30px 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 255, 200, 0.08);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #00f5d4);
+            opacity: 0.6;
+        }
+        .stat-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 200, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(0, 255, 200, 0.15);
+            line-height: 1.2;
+            word-break: break-word;
+        }
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            margin-top: 6px;
+            font-weight: 300;
+            word-break: break-word;
+        }
+
+        /* ========== MEDIA QUERIES ========== */
+        @media (max-width: 992px) {
+            .title { font-size: 2.7rem; }
+            .section-main-title { font-size: 2rem; }
+            .icon-list li { padding-right: 40px; padding-left: 0; }
+            .icon-list li::before { right: 0; left: auto; }
+            .service-items { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+            .golden-image { width: 220px; height: 220px; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .service-items { grid-template-columns: 1fr; }
+            .title { font-size: 2.3rem; }
+            .profile-img { width: 160px; height: 160px; }
+            .section-main-title { font-size: 1.8rem; }
+            .section-subtitle { font-size: 1.4rem; }
+            .golden-section { flex-direction: column; text-align: center; padding: 20px 10px; }
+            .golden-image { width: 200px; height: 200px; margin: 0 auto; }
+            .golden-content { width: 100%; }
+            .price-step { min-width: calc(50% - 10px); }
+            .modal-content { width: 95%; padding: 20px 15px; margin: 20px auto; max-height: 85vh; }
+            .modal-section { padding: 15px 10px; }
+            .contact-section { padding: 25px 15px; }
+            .content-section { padding: 20px 10px; }
+            .order-section { padding: 20px 10px; }
+            .add-btn, .cancel-btn, .details-btn, .confirm-price-btn,
+            .price-step, .contact-icon { min-height: 44px; }
+            .team-card { flex: 0 0 180px; height: 180px; padding: 14px; }
+            .team-card .card-img { width: 80px; height: 80px; }
+            .team-card .card-name { font-size: 1rem; }
+            .team-card .card-prof { font-size: 0.75rem; }
+            .profile-panel { padding: 25px 15px; max-height: 95vh; }
+            .panel-img { width: 110px; height: 110px; }
+            .panel-name { font-size: 1.6rem; }
+            .team-header h2 { font-size: 2rem; }
+            .gallery-track { padding: 10px 10px; gap: 12px; }
+            .stat-number { font-size: 2rem; }
+            .stat-box { padding: 20px 10px; }
+            .chevron { font-size: 1rem; }
+            .neon-text { font-size: 1.8rem; }
+            .total-section { flex-direction: column; text-align: center; }
+            .order-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .order-item-price { margin-left: 0; margin-top: 5px; }
+            .panel-meta { font-size: 0.85rem; gap: 6px 15px; }
+        }
+        @media (max-width: 576px) {
+            body { padding: 8px; }
+            .title { font-size: 1.9rem; }
+            .subtitle { font-size: 1.1rem; }
+            .profile-img { width: 140px; height: 140px; }
+            .section-main-title { font-size: 1.6rem; margin-bottom: 20px; }
+            .section-subtitle { font-size: 1.3rem; }
+            .section-paragraph { font-size: 1.05rem; text-align: right; line-height: 1.7; }
+            .service-card { padding: 20px 12px; }
+            .service-name { font-size: 1.2rem; min-height: auto; }
+            .price-step { min-width: 100%; }
+            .action-buttons { flex-direction: column; gap: 10px; }
+            .action-buttons button { width: 100%; }
+            .contact-icons { flex-wrap: wrap; gap: 15px; }
+            .contact-icon { width: 60px; height: 60px; font-size: 1.8rem; }
+            .header { padding: 20px 10px; }
+            .highlight-text { font-size: 1.1rem; padding: 12px; }
+            .quote-box { padding: 20px 12px; }
+            .price-range-display { flex-direction: column; gap: 5px; text-align: center; }
+            .team-card { flex: 0 0 150px; height: 150px; padding: 10px; }
+            .team-card .card-img { width: 65px; height: 65px; }
+            .team-card .card-name { font-size: 0.85rem; }
+            .team-card .card-prof { font-size: 0.65rem; }
+            .profile-panel { padding: 20px 12px; }
+            .panel-img { width: 90px; height: 90px; }
+            .panel-name { font-size: 1.3rem; }
+            .panel-meta { font-size: 0.8rem; gap: 6px 12px; }
+            .team-header h2 { font-size: 1.6rem; }
+            .stats-section { grid-template-columns: 1fr; }
+            .gauge-label { font-size: 0.85rem; }
+            .gauge-value { font-size: 0.95rem; }
+            .neon-text { font-size: 1.4rem; }
+            .golden-image { width: 160px; height: 160px; }
+            .section-title { font-size: 1.4rem; padding: 12px 15px; }
+            .service-name { font-size: 1.1rem; }
+            .stat-number { font-size: 1.8rem; }
+            .total-label { font-size: 1.2rem; }
+            #total-price { font-size: 1.8rem; }
+            .panel-slogan { font-size: 1rem; padding: 8px 15px; }
+        }
+        @media (max-width: 400px) {
+            .title { font-size: 1.7rem; }
+            .profile-img { width: 120px; height: 120px; }
+            .service-card { padding: 15px 10px; }
+            .team-card { flex: 0 0 130px; height: 130px; padding: 8px; }
+            .team-card .card-img { width: 55px; height: 55px; }
+            .team-card .card-name { font-size: 0.75rem; }
+            .team-card .card-prof { font-size: 0.6rem; }
+            .neon-text { font-size: 1.2rem; }
+        }
+        @media (max-width: 768px) {
+            .golden-section { flex-direction: column; text-align: center; }
+            .modal-content { width: 95%; padding: 15px; }
+            .contact-icons { flex-wrap: wrap; justify-content: center; }
+            .price-steps { flex-direction: column; }
+            .price-step { min-width: 100%; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+</head>
+<body>
+    <!-- صفحه لودینگ -->
+    <div id="loading-screen">
+        <div class="loader-container">
+            <div class="half-circle"></div>
+            <div class="half-circle"></div>
+            <div class="loader-center" id="countdown-number">10</div>
+        </div>
+        <div class="neon-text">زرین اکزم فرصت درخشش طلایی تحصیلی تو</div>
+        <div class="loading-text">در حال آپدیت</div>
+        <div class="loading-sub">لطفاً چند لحظه صبر کنید...</div>
+    </div>
+
+    <!-- محتوای اصلی -->
+    <div class="container" id="main-container">
+        <header class="fade-in">
+            <div class="profile-section">
+                <div class="profile-img" id="profileImage">
+                    <span class="fallback-text">Z</span>
+                </div>
+                <h1 class="title">زرین‌اکزم | Zarinxam</h1>
+                <p class="subtitle">مؤسسه آموزشی ـ مشاوره‌ای پیشرو | کف قیمت، سقف موفقیت</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- بخش درباره زرین‌اکزم -->
+            <section class="content-section fade-in delay-1">
+                <h2 class="section-main-title"><i class="fas fa-star star"></i> دربارهٔ زرین‌اکزم</h2>
+                <div class="quote-box">
+                    <p class="section-paragraph">
+                        «زرین‌اکزم» یک مرکز آموزشی ـ مشاوره‌ای پیشرو است که با ترکیب علمِ آموزش، روش‌های مدرن مشاوره و پشتیبانی عملی، مسیرهای تحصیلی دانش‌آموزان و دانشجویان را از «انتخاب درست» تا «نتیجهٔ طلایی» هموار می‌کند. هدف ما فراتر از انتقال مطلب صرف است: ما می‌آییم تا توان‌مندی‌ها را کشف، روشِ یادگیری را بهینه و فرصت‌های موفقیت را ماندگار کنیم — با رویکردی علمی، شفاف و متعهد.
+                    </p>
+                </div>
+                <p class="highlight-text">
+                    <i class="fas fa-gem star"></i> باور و عقیده ما تنها واقع بر این است: وقتی مسیر درست انتخاب شود، مقصد نیز درست و درخشانی خواهد داشت. زرین اکزم تضمین کننده مسیرها و مقاصد زرین طلایی شماست <i class="fas fa-star star"></i>
+                </p>
+                <p class="section-paragraph">
+                    اگه بخوایم صادق باشیم، امروز درس خوندن دیگه فقط «درس خوندن» نیست. فشار امتحان‌ها، حجم منابع، سردرگمی انتخاب رشته، استرس کنکور، توقع خانواده، آیندهٔ شغلی نامعلوم… همه با هم ریختن رو سر دانش‌آموز و دانشجو. خیلی‌ها واقعاً تلاش می‌کنن، می‌خونن، کلاس می‌رن، جزوه می‌گیرن؛ اما نتیجه اون چیزی نیست که باید باشه. نه چون کم‌هوشن، نه چون تنبلن — چون مسیر درست رو کسی درست بهشون نشون نداده.
+                </p>
+                <p class="section-paragraph">
+                    واقعیت اینه که تو این شرایط، تنها موندن خطرناکه. نه هر موسسه‌ای می‌فهمه دغدغهٔ واقعی چیه، نه هر مشاوره‌ای بلدِ «مسئلهٔ شخصیِ هر فرد» رو حل کنه. اینجاست که نیاز به یه مجموعه‌ای حس میشه که واقعاً بفهمه کجای راهی، چی می‌خوای و چطور باید برسونی به نتیجه.
+                </p>
+                <p class="bold-text">
+                    <i class="fas fa-bullseye star"></i> زرین‌اکزم با درک عمیق از همین واقعیت‌ها شکل گرفته است؛ مجموعه‌ای آموزشی ـ مشاوره‌ای با رویکرد نتیجه‌محور، که هدف آن نه فروش خدمات، بلکه ساختن مسیرهای واقعی موفقیت تحصیلی است.
+                </p>
+            </section>
+            
+            <!-- بخش تمایز زرین‌اکزم -->
+            <section class="content-section fade-in delay-2">
+                <h2 class="section-main-title"><i class="fas fa-crown star"></i> تمایز زرین‌اکزم با سایر موسسات و اشخاص ثالث</h2>
+                <h3 class="section-subtitle">۱. فردمحوری واقعی، نه نسخه‌های عمومی <span class="new-badge">سقف کیفیت</span></h3>
+                <p class="section-paragraph">در زرین‌اکزم هیچ خدمتی به‌صورت قالبی ارائه نمی‌شود. هر برنامه، هر مشاوره و هر پشتیبانی بر اساس شرایط، هدف، توانمندی و محدودیت‌های همان فرد طراحی می‌گردد.</p>
+                <h3 class="section-subtitle">۲. کیفیت ممتاز با قیمت اقتصادی <span class="new-badge">کف قیمت</span></h3>
+                <p class="section-paragraph">برخلاف عرف رایج بازار، ما آگاهانه کف قیمت را انتخاب کرده‌ایم تا سقف موفقیت تحصیلی برای همه دست‌یافتنی باشد.</p>
+                <div class="quote-box">
+                    <p class="bold-text">زرین‌اکزم با افتخار اعلام می‌کند: در صورتی که خدماتی هم‌سطح و مشابه با خدمات زرین‌اکزم، با قیمت کمتر و مستندات معتبر پیدا شود، کل مبلغ پرداختی بدون قید و شرط عودت داده خواهد شد.</p>
+                </div>
+                <p class="section-paragraph">این تعهد، نتیجهٔ اطمینان ما به ساختار، تیم و کیفیت خدمات‌مان است.</p>
+                <h3 class="section-subtitle">۳. تیم متخصص، فرآیند علمی، خروجی قابل سنجش <span class="new-badge">اساتید توپ</span></h3>
+                <p class="section-paragraph">تمام خدمات زرین‌اکزم توسط تیمی متشکل از مشاوران تحصیلی آموزش‌دیده، مدرسین مجرب و کارشناسان تخصصی ارائه می‌شود. ما از متدهای علمی روز، ابزارهای تحلیلی، پایش مستمر عملکرد و بازبینی چندمرحله‌ای استفاده می‌کنیم تا نتیجه، نه اتفاقی، بلکه قابل پیش‌بینی باشد.</p>
+            </section>
+            
+            <!-- بخش سه اصل زرین‌اکزم -->
+            <section class="golden-section fade-in delay-1">
+                <div class="golden-image" id="goldenImage">
+                    <span class="fallback-text">زرین‌اکزم<br>مثلث موفقیت</span>
+                </div>
+                <div class="golden-content">
+                    <h3 class="golden-title">سه اصلی که اساس و بنیان پایه های سازنده مجموعه زرین اکزم هستند</h3>
+                    <p class="golden-text">
+                        این سه اصل مثلث زرین (طلایی) تشکیل میدهند که هدفش چیزی جز رساندن مراجعین به نوک قله موفقیت در تحصیل نیست. این اصول شامل: فردمحوری واقعی، کیفیت ممتاز با قیمت اقتصادی، و تیم متخصص با فرآیند علمی است که در کنار هم تضمین کننده موفقیت تحصیلی شما هستند.
+                    </p>
+                </div>
+            </section>
+            
+            <!-- بخش خدمات زرین‌اکزم -->
+            <section class="content-section fade-in delay-2">
+                <h2 class="section-main-title"><i class="fas fa-list-check star"></i> زرین‌اکزم چه خدماتی ارائه می‌دهد؟</h2>
+                <p class="section-paragraph">خدمات ما طیف کاملی از نیازهای آموزشی را پوشش می‌دهد، از مدرسه تا دانشگاه:</p>
+                <ul class="icon-list">
+                    <li>آزمون‌یار و پشتیبانی حرفه‌ای روز امتحان</li>
+                    <li>مشاوره تحصیلی (انتخاب رشته نهم، کنکور، مقاطع دانشگاهی)</li>
+                    <li>برنامه‌ریزی درسی اصولی و شخصی‌سازی‌شده</li>
+                    <li>خدمات دانشجویی: مقاله‌نویسی، پایان‌نامه، پروپوزال، تحلیل آماری</li>
+                    <li>آموزش و مشاوره نرم‌افزارهای تخصصی و پروژه‌های دانشگاهی</li>
+                </ul>
+                <p class="bold-text" style="text-align: center; margin-top: 25px;">
+                    <i class="fas fa-trophy star"></i> زرین اکزم منطبق بر راستای نیازهای حقیقی تحصیلیست <i class="fas fa-trophy star"></i>
+                </p>
+            </section>
+            
+            <!-- بخش فلسفه زرین‌اکزم -->
+            <section class="content-section fade-in delay-3">
+                <h2 class="section-main-title"><i class="fas fa-lightbulb star"></i> فلسفهٔ زرین‌اکزم</h2>
+                <p class="section-paragraph">
+                    ما باور داریم موفقیت تحصیلی نباید یک امتیاز خاص برای عده‌ای محدود باشد. به همین دلیل، رسالت زرین‌اکزم گسترش جامعه‌ای آگاه، توانمند و موفق است؛ جامعه‌ای از همراهان که با کمترین هزینه، بالاترین بازده را تجربه می‌کنند.
+                </p>
+                <div class="highlight-text" style="text-align: center; font-size: 1.5rem;">
+                    <i class="fas fa-chart-line star"></i> کف قیمت در زرین‌اکزم، سقف موفقیت تحصیلی برای شماست. <i class="fas fa-chart-line star"></i>
+                </div>
+            </section>
+            
+            <!-- بخش راهنمایی قبل از انتخاب -->
+            <section class="content-section fade-in delay-1">
+                <h2 class="section-main-title"><i class="fas fa-handshake star"></i> قبل از انتخاب خدمت — چند نکته برای راهنمایی سریع</h2>
+                <ul class="icon-list">
+                    <li><strong>اولویت‌بندی کنید:</strong> ابتدا هدفِ اصلی (افزایش معدل، قبولی کنکور، مقاله‌نویسی و …) را مشخص کنید؛ ما براساس هدف، خدمت مناسب را پیشنهاد می‌دهیم.</li>
+                    <li><strong>سطح و زمان بندی را واضح بگویید:</strong> مقطع، مهلت تحویل و نقاط ضعفِ مشخصی که دارید (مثلاً دروس محاسباتی یا تئوری).</li>
+                    <li><strong>از بسته‌های ترکیبی استفاده کنید:</strong> ترکیبِ برنامه‌ریزی + رفع اشکال + پشتیبانی شب‌امتحان معمولاً سریع‌ترین مسیر برای نتیجه است.</li>
+                    <li><strong>شفافیت در قرارداد:</strong> هر خدمت با شرح خروجی و زمان‌بندی همراه است — پیش‌پرداخت و شرایط تسویه درقرارداد شفاف می‌شود.</li>
+                </ul>
+                <p class="bold-text" style="margin-top: 25px; padding: 15px; background: rgba(212, 175, 55, 0.1); border-radius: 10px;">
+                    <i class="fas fa-headset star"></i> در صورتی که پیش از انتخاب، سوال یا ابهامی دارید، پیشنهاد می‌کنیم حتماً با پرزنتور مجموعه (پشتیبانی) از طریق راه‌های ارتباطی درج‌شده در سایت تماس بگیرید تا مناسب‌ترین مسیر متناسب با شرایط شما پیشنهاد شود.
+                </p>
+            </section>
+
+            <!-- بخش لیست خدمات -->
+            <section class="intro-section fade-in delay-2">
+                <h2 class="section-title"><i class="fas fa-star"></i> لیست خدمات مؤسسه زرین اکزم</h2>
+                <p style="text-align: center; margin-bottom: 30px; color: #C0C0C0; font-size: 1.1rem; padding: 0 10px;">
+                    برای خدمات دارای بازه قیمتی، قیمت دلخواه خود را وارد کنید یا از گزینه‌های پیشنهادی انتخاب کنید.
+                </p>
+            </section>
+
+            <!-- بخش‌های خدمات -->
+            <div id="services-container">
+                <!-- خدمات از طریق JavaScript اضافه می‌شوند -->
+            </div>
+
+            <!-- ======== بخش جدید: تیم زرین اکزم ======== -->
+            <section class="team-section fade-in" id="teamSection">
+                <div class="team-header">
+                    <h2>پنجره‌ای کوچک از <span>آشنایی بزرگ</span></h2>
+                    <p>نمونه‌ای از اعضای خانواده بزرگ زرین اکزم</p>
+                </div>
+                <div class="gallery-wrapper">
+                    <div class="gallery-track" id="galleryTrack">
+                        <!-- کارت‌ها توسط JS ساخته می‌شوند -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- آمار -->
+            <div class="stats-section fade-in" id="statsSection">
+                <div class="stat-box">
+                    <div class="stat-number" data-target="800000" data-suffix="+">0</div>
+                    <div class="stat-label">کاربران فعال</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" data-target="50" data-suffix="+">0</div>
+                    <div class="stat-label">پرسنل آکادمی زرین اکزم</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="randomOrders" data-suffix="+">0</div>
+                    <div class="stat-label">کاربران آنلاین هم‌اکنون</div>
+                </div>
+            </div>
+
+            <!-- بخش سفارشات و مجموع -->
+            <section class="order-section fade-in delay-3">
+                <h2 class="order-title"><i class="fas fa-shopping-cart"></i> سبد سفارش شما</h2>
+                <div id="order-list">
+                    <p id="empty-order" style="text-align: center; color: #888; padding: 20px;">هنوز خدمتی به سبد سفارش اضافه نکرده‌اید.</p>
+                </div>
+                <div class="total-section">
+                    <span class="total-label">مجموع کل سفارش:</span>
+                    <span id="total-price">0 تومان</span>
+                </div>
+            </section>
+
+            <!-- بخش تماس -->
+            <section class="contact-section fade-in">
+                <h2 class="contact-title"><i class="fas fa-phone-volume"></i> جهت هماهنگی و برخورداری از خدمات و ثبت سفارش و مشاوره پیش از خرید</h2>
+                <p class="contact-text">به یکی از درگاه های ارتباطی زیر تیکت بدید:</p>
+                <div class="contact-icons">
+                    <a href="https://t.me/Zarinxam" target="_blank" class="contact-icon"><i class="fab fa-telegram"></i></a>
+                    <a href="https://rubika.ir/Zarinxam" target="_blank" class="contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"/></svg></a>
+                </div>
+            </section>
+            
+            <!-- بخش پایانی -->
+            <section class="content-section fade-in delay-1" style="text-align: center; margin-top: 40px;">
+                <div class="footer-signature">
+                    <span><i class="fas fa-star star"></i> زرین‌اکزم | همراه همیشگی شما در مسیر موفقیت‌های تحصیلی <i class="fas fa-star star"></i></span>
+                    <span>اعتبار ما اعتماد شماست</span>
+                    <span>امضای کار ما رضایت شماست</span>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer fade-in">
+            <p>:copyright: کلیه حقوق برای مؤسسه زرین اکزم (Zarinxam) محفوظ است. | طراحی شده با <i class="fas fa-heart" style="color:#D4AF37;"></i></p>
+            <p style="margin-top: 8px; font-size: 0.9rem; color: var(--gold);">طراح سایت و مدیریت مجموعه: BABAEI</p>
+        </footer>
+    </div>
+
+    <!-- مودال توضیحات -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalServiceTitle"></h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalServiceDetails"></div>
+        </div>
+    </div>
+
+    <!-- پنل پروفایل -->
+    <div class="profile-panel-overlay" id="profilePanelOverlay">
+        <div class="profile-panel" id="profilePanel">
+            <button class="panel-close" id="panelCloseBtn">&times;</button>
+            <div class="panel-top">
+                <img class="panel-img" id="panelImg" src="" alt="عضو تیم">
+                <div class="panel-name" id="panelName"></div>
+                <div class="panel-title" id="panelTitle"></div>
+                <div class="panel-meta">
+                    <span><i class="fas fa-university"></i> <span id="panelUni"></span></span>
+                    <span><i class="fas fa-book"></i> <span id="panelDept"></span></span>
+                    <span><i class="fas fa-briefcase"></i> <span id="panelPos"></span></span>
+                </div>
+            </div>
+            <div class="panel-bio" id="panelBio"></div>
+            <div style="text-align: center; margin: 6px 0 18px;">
+                <span class="panel-slogan" id="panelSlogan"></span>
+            </div>
+            <div class="gauges-container" id="gaugesContainer">
+                <!-- گیج‌ها توسط JS ساخته می‌شوند -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =================================================================
+        // 1. آرایه تصاویر تیم (قابل جایگزینی با لینک‌های واقعی)
+        // =================================================================
+        const teamImages = [
+            "https://cdn.imgurl.ir/uploads/j12855_tool_generated_c773be0bf8ca42b9bbd8786512b2c9c2.jpeg",
+            "https://cdn.imgurl.ir/uploads/w036751_file_00000000fce471f4a2d7c8436e669f6e1.png",
+            "https://cdn.imgurl.ir/uploads/n90748_file_00000000fce471f4a2d7c8436e669f6e2.png",
+            "https://cdn.imgurl.ir/uploads/r80016_file_000000009d5c720a8161b74f86c8ef602.png",
+            "https://cdn.imgurl.ir/uploads/r45690_file_00000000fce471f4a2d7c8436e669f6e3.png",
+            "https://cdn.imgurl.ir/uploads/f769733_file_000000009d5c720a8161b74f86c8ef604.png",
+            "https://cdn.imgurl.ir/uploads/u397071_file_000000009d5c720a8161b74f86c8ef603.png",
+            "https://cdn.imgurl.ir/uploads/e81672_file_000000009d5c720a8161b74f86c8ef601.png"
+        ];
+
+        // =================================================================
+        // 2. داده‌های اعضای تیم (ترتیب مطابق با آرایه تصاویر)
+        // =================================================================
+        const teamMembers = [
+            {
+                name: "آرمین",
+                title: "دکتر پزشکی",
+                university: "دانشگاه علوم پزشکی تهران",
+                department: "برنامه‌ریزی درسی و کنکور",
+                position: "کارشناس ارشد برنامه‌ریزی و استراتژی مطالعاتی",
+                bio: "موفقیت فقط نتیجه ساعت‌های طولانی مطالعه نیست بلکه حاصل برنامه‌ریزی صحیح استمرار مدیریت انرژی و استفاده از روش‌های علمی یادگیری است. هدف من طراحی مسیرهای اختصاصی و واقع‌بینانه برای هر داوطلب کنکور است.",
+                slogan: "«برنامه‌ریزی هوشمند، موفقیت ماندگار»",
+                satisfaction: 4.9,
+                expertise: 9.8,
+                zarinScore: 9.9
+            },
+            {
+                name: "مهسا",
+                title: "دکتر دندانپزشکی",
+                university: "دانشگاه علوم پزشکی شهید بهشتی",
+                department: "انتخاب رشته و هدایت تحصیلی",
+                position: "کارشناس ارشد انتخاب رشته و آینده شغلی",
+                bio: "انتخاب رشته یکی از مهم‌ترین تصمیم‌های زندگی است. شناخت صحیح استعداد علاقه و آینده شغلی می‌تواند مسیر موفقیت را متحول کند و هدف من کمک به انتخابی آگاهانه و متناسب با شخصیت هر فرد است.",
+                slogan: "«انتخاب درست، آینده‌ای روشن»",
+                satisfaction: 4.8,
+                expertise: 9.6,
+                zarinScore: 9.8
+            },
+            {
+                name: "رضا",
+                title: "مهندس برق",
+                university: "دانشگاه صنعتی شریف",
+                department: "آزمون‌یار",
+                position: "کارشناس آزمون‌های مهندسی و دروس محاسباتی",
+                bio: "مسئله‌های پیچیده را می‌توان با منطق تمرین و دقت به نتیجه رساند. تلاش من این است که دانشجویان را برای کسب بهترین عملکرد در آزمون‌های تخصصی همراهی کنم.",
+                slogan: "«هر مسئله‌ای یک راه‌حل دقیق دارد»",
+                satisfaction: 4.7,
+                expertise: 9.2,
+                zarinScore: 9.5
+            },
+            {
+                name: "امیر",
+                title: "مهندس مکانیک",
+                university: "دانشگاه صنعتی امیرکبیر",
+                department: "پروژه‌ها و نرم‌افزارهای تخصصی",
+                position: "کارشناس پروژه‌های مهندسی و تحلیل فنی",
+                bio: "از دل پیچیدگی می‌توان راه‌حل‌های دقیق و کاربردی ساخت. کیفیت و دقت مهم‌ترین عوامل موفقیت در پروژه‌های دانشگاهی و فنی هستند.",
+                slogan: "«کیفیت اتفاقی نیست»",
+                satisfaction: 4.65,
+                expertise: 9.1,
+                zarinScore: 9.4
+            },
+            {
+                name: "سارا",
+                title: "کارشناس ارشد مشاوره",
+                university: "دانشگاه علامه طباطبایی",
+                department: "مشاوره تحصیلی",
+                position: "مشاور تحصیلی",
+                bio: "هر فرد مسیر مخصوص به خودش را دارد و هیچ نسخه‌ای برای همه یکسان نیست. کمک به شناخت توانایی‌های واقعی و رسیدن به اهداف تحصیلی بخش ارزشمند این مسیر است.",
+                slogan: "«انتخاب آگاهانه، آینده مطمئن»",
+                satisfaction: 4.75,
+                expertise: 8.9,
+                zarinScore: 9.3
+            },
+            {
+                name: "مینا",
+                title: "کارشناس ارشد وکالت",
+                university: "دانشگاه تربیت مدرس",
+                department: "برنامه‌ریزی تحصیلی",
+                position: "کارشناس نظم و پایش آموزشی و بخش آزمون یار",
+                bio: "موفقیت تحصیلی فقط به تلاش زیاد وابسته نیست. نظم استمرار و شناخت صحیح از توانایی‌های هر فرد نقش اساسی در رسیدن به نتیجه مطلوب دارند.",
+                slogan: "«نظم درست، مسیر درست می‌سازد»",
+                satisfaction: 4.7,
+                expertise: 8.8,
+                zarinScore: 9.2
+            },
+            {
+                name: "محمد",
+                title: "مشاور آموزشی",
+                university: "دانشگاه خوارزمی",
+                department: "پشتیبانی آموزشی و آزمون‌یار",
+                position: "کارشناس راهبری تحصیلی",
+                bio: "وقتی دانشجو بداند کجا ایستاده و چگونه باید به هدفش برسد انگیزه و اعتمادبه‌نفس او چند برابر می‌شود و همین موضوع مهم‌ترین انگیزه من برای فعالیت در این مسیر است.",
+                slogan: "«مسیر روشن، تصمیم درست»",
+                satisfaction: 4.6,
+                expertise: 8.7,
+                zarinScore: 9.0
+            },
+            {
+                name: "زهرا",
+                title: "دکترای تخصصی روانشناسی",
+                university: "دانشگاه تهران",
+                department: "تراپیست تحصیلی",
+                position: "روانشناس تحصیلی",
+                bio: "هر دانشجو فقط مجموعه‌ای از نمره‌ها نیست بلکه دنیایی از احساسات نگرانی‌ها و انگیزه‌هاست. هدف من کمک به غلبه بر اضطراب امتحان اهمال‌کاری کمال‌گرایی و فرسودگی تحصیلی است.",
+                slogan: "«ذهن آرام، آینده روشن»",
+                satisfaction: 4.8,
+                expertise: 9.7,
+                zarinScore: 9.9
+            }
+        ];
+
+        // =================================================================
+        // 3. لودینگ و نمایش صفحه اصلی
+        // =================================================================
+        (function() {
+            let counter = 10;
+            const countdownEl = document.getElementById('countdown-number');
+            const loadingScreen = document.getElementById('loading-screen');
+            const mainContainer = document.getElementById('main-container');
+
+            const interval = setInterval(() => {
+                counter--;
+                if (counter >= 1) {
+                    countdownEl.textContent = counter;
+                } else {
+                    clearInterval(interval);
+                    loadingScreen.classList.add('hide');
+                    mainContainer.classList.add('show');
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                    }, 800);
+                }
+            }, 1000);
+        })();
+
+        // =================================================================
+        // 4. لینک‌های تصاویر اصلی (به‌روز شده)
+        // =================================================================
+        const PROFILE_IMAGE_URL = 'https://cdn.imgurl.ir/uploads/r887547_9656565.jpg';
+        const GOLDEN_IMAGE_URL = 'https://cdn.imgurl.ir/uploads/e43730_Picsart-26-02-02-12-29-16-212.png';
+
+        // =================================================================
+        // 5. داده‌های خدمات (همانند قبل)
+        // =================================================================
+        const services = [
+            {
+                id: 1,
+                title: "آزمون‌یار (حل آزمون)",
+                icon: "📝",
+                items: [
+                    { name: "تمام آزمون — درس‌های معمولی", price: 400000, details: { title: "تمام آزمون — درس‌های معمولی", description: "پاسخ‌گویی به سوالات آزمون توسط یکی از اساتید (کارشناسان) مجرب مجموعه با تضمین نمره قبولی.", approach: "تحلیل ساختار آزمون و شناسایی سطح دشواری سوالات<br>تطبیق پاسخ‌ها با سرفصل‌های رسمی و بارم‌بندی آموزشی<br>استفاده از پاسخ‌های تشریحی استاندارد و قابل دفاع آموزشی<br>کنترل نهایی از نظر نگارشی، مفهومی و انطباق با خواستهٔ سوال", notes: "این سرویس برای دروس حفظی، مفهومی و عمومی طراحی شده و تمرکز آن بر دقت، اختصار و انطباق آموزشی است." } },
+                    { name: "تمام آزمون — دروس محاسباتی", price: 500000, details: { title: "تمام آزمون — دروس محاسباتی", description: "پاسخ‌گویی به سوالات آزمون توسط یکی از اساتید (کارشناسان) مجرب مجموعه با تضمین نمره قبولی.", approach: "تحلیل صورت‌مسئله و انتخاب روش حل بهینه<br>حل مرحله‌به‌مرحله با رعایت منطق محاسباتی مورد انتظار مصحح<br>استفاده از فرمول‌ها و روش‌های رایج آموزشی (نه راه‌حل‌های غیرقابل قبول در تصحیح)<br>بررسی نهایی محاسبات برای حذف خطای عددی", notes: "این سرویس مناسب دروسی مانند ریاضی، آمار، فیزیک، حسابداری و سایر دروس تحلیلی است." } },
+                    { name: "تمام آزمون — درس‌های معمولی (تضمین ۲۰ صدرصدی)", price: 500000, vip: true, details: { title: "تمام آزمون — درس‌های معمولی (تضمین ۲۰ صدرصدی) — VIP", description: "ارائهٔ پاسخنامه با بالاترین کیفیت و متریال برای سوالات آزمون توسط دو نفر از اساتید (کارشناسان) مجرب مجموعه با تضمین صددرصدی نمره ۲۰ کامل.", approach: "پاسخ‌گویی مستقل توسط دو کارشناس مجزا<br>تطبیق و هم‌سنجی پاسخ‌ها برای حذف هرگونه ابهام یا نقص<br>نگارش پاسخ‌ها با حداکثر جزئیات مورد انتظار مصحح<br>تمرکز ویژه بر کلمات کلیدی، ساختار پاسخ و پوشش کامل بارم", notes: "این سرویس برای افرادی طراحی شده که هدف آن‌ها نمرهٔ کامل و بدون ریسک است." } },
+                    { name: "تمام آزمون — دروس محاسباتی (تضمین ۲۰ صدرصدی)", price: 600000, vip: true, details: { title: "تمام آزمون — دروس محاسباتی (تضمین ۲۰ صدرصدی) — VIP", description: "ارائهٔ پاسخنامه با بالاترین کیفیت و متریال برای سوالات آزمون توسط دو نفر از اساتید (کارشناسان) مجرب مجموعه با تضمین صددرصدی نمره ۲۰ کامل.", approach: "حل کامل مسائل توسط دو متخصص محاسباتی به‌صورت جداگانه<br>انتخاب بهترین و «قابل‌تصحیح‌ترین» روش حل<br>تشریح گام‌به‌گام با منطق آموزشی مورد انتظار حوزهٔ تصحیح<br>کنترل نهایی فرمول‌ها، محاسبات عددی و نتیجه‌گیری", notes: "مناسب آزمون‌های حساس، نهایی یا دارای ضریب بالا." } },
+                    { name: "تک‌سؤاله — درس‌های معمولی", price: 50000, details: { title: "تک‌سؤاله — درس‌های معمولی", description: "پاسخ به سوال ارسال‌شده توسط یکی از کارشناسان مجرب مجموعه.", approach: "بررسی دقیق صورت سؤال<br>ارائه پاسخ شفاف، کوتاه و منطبق با بارم<br>تمرکز بر اصل سؤال بدون حاشیهٔ غیرضروری", notes: "مناسب رفع ابهام سریع یا تکمیل پاسخ‌های ناقص." } },
+                    { name: "تک‌سؤاله — دروس محاسباتی", price: 100000, details: { title: "تک‌سؤاله — دروس محاسباتی", description: "پاسخ به سوال ارسال‌شده توسط یکی از کارشناسان مجرب مجموعه.", approach: "تحلیل دقیق داده‌ها و مفروضات سؤال<br>حل مرحله‌به‌مرحله با توضیح منطقی<br>ارائه نتیجه نهایی قابل استناد آموزشی", notes: "مناسب سوالات تحلیلی، عددی و مسئله‌محور." } }
+                ]
+            },
+            {
+                id: 2,
+                title: "مشاوره تحصیلی (آنلاین — صوتی / تصویری / متنی)",
+                icon: "🎓",
+                items: [
+                    { name: "جلسه اول مشاوره (همه مقاطع)", price: 0, priceText: "رایگان", details: { title: "جلسه اول مشاوره (همه مقاطع)", description: "جلسهٔ اولیه برای آشنایی، بررسی وضعیت تحصیلی، اهداف و نیازهای آموزشی متقاضی.", approach: "مصاحبهٔ ساختارمند برای شناخت سابقه تحصیلی، چالش‌ها و دغدغه‌ها<br>شناسایی هدف کوتاه‌مدت و بلندمدت (نمره، قبولی، تغییر مسیر یا ارتقا)<br>ارزیابی سطح انگیزش، سبک یادگیری و شرایط فردی<br>ارائهٔ جمع‌بندی اولیه و پیشنهاد مسیر مشاوره‌ای مناسب", notes: "این جلسه بدون تعهد مالی بوده و صرفاً برای شفاف‌سازی مسیر تصمیم‌گیری برگزار می‌شود." } },
+                    { name: "انتخاب رشته دبیرستان", price: 400000, details: { title: "انتخاب رشته دبیرستان", description: "مشاوره تخصصی برای انتخاب رشته تحصیلی متناسب با توانمندی‌ها، علایق و شرایط آموزشی دانش‌آموز.", approach: "اجرای تست‌های روان‌سنجی معتبر (علایق، استعداد، تیپ شخصیتی)<br>تحلیل عملکرد دروس پایه و روند تحصیلی<br>بررسی ظرفیت‌ها، محدودیت‌ها و شرایط مدارس و شاخه‌ها<br>مقایسهٔ مسیرهای نظری، فنی‌وحرفه‌ای و کاردانش<br>ارائه گزارش تحلیلی و پیشنهاد اولویت‌بندی‌شده", notes: "تمرکز این خدمت بر تصمیم‌گیری آگاهانه و کاهش ریسک تغییر رشته در آینده است." } },
+                    { name: "انتخاب رشته کنکور", price: 500000, details: { title: "انتخاب رشته کنکور", description: "راهنمایی تخصصی برای انتخاب رشته کنکور براساس رتبه، علاقه، توانمندی و آیندهٔ تحصیلی–شغلی.", approach: "تحلیل دقیق کارنامه کنکور (رتبه، تراز، سهمیه‌ها)<br>بررسی علایق واقعی و توان ادامه تحصیل در رشته‌ها<br>تحلیل بازار کار، مسیر ادامه تحصیل و مهاجرت علمی<br>اولویت‌بندی منطقی رشته–دانشگاه‌ها (خوش‌بینانه، منطقی، محافظه‌کارانه)<br>ارائه گزارش مکتوب (PDF) شامل پیشنهاد نهایی و دلایل انتخاب", notes: "این مشاوره به‌صورت داده‌محور و به‌دور از انتخاب‌های احساسی انجام می‌شود." } },
+                    { name: "مشاوره مقاطع دانشگاهی", price: 400000, details: { title: "مشاوره مقاطع دانشگاهی", description: "مشاوره تخصصی برای دانشجویان مقاطع مختلف با هدف بهبود عملکرد تحصیلی و تصمیم‌گیری مسیر آکادمیک.", approach: "بررسی وضعیت آموزشی، معدل، افت یا رکود تحصیلی<br>تحلیل چالش‌های درسی، زمانی یا انگیزشی<br>برنامه‌ریزی برای بهبود نمرات، حذف اضطراب امتحان یا تغییر گرایش<br>مشاوره در زمینه ادامه تحصیل، تغییر رشته، انصراف یا ورود به بازار کار<br>ارائه راهکارهای عملی و مرحله‌ای متناسب با شرایط فرد", notes: "این خدمت برای دانشجویان کارشناسی، کارشناسی‌ارشد و دکتری قابل ارائه است." } }
+                ]
+            },
+            {
+                id: 3,
+                title: "برنامه‌ریزی درسی شخصی‌سازی‌شده",
+                icon: "📚",
+                items: [
+                    { name: "راهنمایی و مقاطع پایین‌تر — بدون پشتیبانی", price: 200000, details: { title: "راهنمایی و مقاطع پایین‌تر — بدون پشتیبانی", description: "طراحی برنامهٔ درسی شخصی‌سازی‌شده متناسب با سطح آموزشی و شرایط فردی دانش‌آموز.", approach: "ارزیابی اولیه سطح علمی، ساعات آزاد و توان تمرکز<br>شناسایی نقاط ضعف و قوت دروس اصلی<br>طراحی برنامهٔ هفتگی یا ماهانه با توزیع متعادل مطالعه و استراحت<br>انتخاب منابع متناسب با سطح دانش‌آموز<br>تعیین اهداف کوتاه‌مدت و قابل سنجش", notes: "این برنامه به‌صورت فایل مکتوب ارسال شده و مناسب دانش‌آموزانی است که نیاز به پیگیری مستمر ندارند." } },
+                    { name: "راهنمایی و مقاطع پایین‌تر — با پشتیبانی", price: 300000, details: { title: "راهنمایی و مقاطع پایین‌تر — با پشتیبانی", description: "برنامه‌ریزی درسی همراه با پیگیری و اصلاح مستمر جهت بهبود عملکرد تحصیلی.", approach: "تمام مراحل برنامهٔ پایه<br>پیگیری هفتگی یا روزانه میزان اجرای برنامه<br>بررسی تکالیف و آزمون‌های کوتاه کنترلی<br>اصلاح برنامه براساس بازخورد واقعی دانش‌آموز<br>پاسخ‌گویی محدود و زمان‌بندی‌شده برای رفع ابهام", notes: "تمرکز این سرویس بر ایجاد عادت مطالعهٔ صحیح و پایدار است." } },
+                    { name: "دبیرستان و کنکور — بدون پشتیبانی", price: 400000, details: { title: "دبیرستان و کنکور — بدون پشتیبانی", description: "طراحی برنامهٔ درسی ساختارمند ویژهٔ دانش‌آموزان دبیرستان و داوطلبان کنکور.", approach: "تحلیل پایهٔ درسی، رشته تحصیلی و هدف نهایی (نمره/رتبه)<br>تعیین اولویت دروس بر اساس ضریب و سطح ضعف<br>برنامه‌ریزی مطالعه، مرور و تست‌زنی<br>معرفی منابع استاندارد و متناسب با سطح داوطلب<br>زمان‌بندی آزمون‌های خودسنجی", notes: "این سرویس مناسب داوطلبانی است که نظم اجرایی بالایی دارند." } },
+                    { name: "دبیرستان — با پشتیبانی", price: 500000, details: { title: "دبیرستان — با پشتیبانی", description: "برنامه‌ریزی درسی دبیرستان همراه با نظارت، اصلاح و پشتیبانی آموزشی.", approach: "ارزیابی عملکرد دروس عمومی و تخصصی<br>تنظیم برنامهٔ منعطف متناسب با امتحانات مدرسه<br>پیگیری اجرای برنامه و بررسی روند پیشرفت<br>اصلاح برنامه براساس نمرات، آزمون‌ها و بازخوردها<br>دسترسی محدود روزانه برای رفع سؤال و کنترل مسیر", notes: "این سرویس برای افزایش ثبات عملکرد و کاهش افت تحصیلی طراحی شده است." } },
+                    { name: "کنکور — با پشتیبانی", price: 600000, details: { title: "کنکور — با پشتیبانی", description: "برنامه‌ریزی تخصصی کنکور همراه با پشتیبانی و تحلیل عملکرد.", approach: "طراحی برنامه بر مبنای هدف رتبه و زمان باقی‌مانده<br>تنظیم تعادل بین مطالعه، تست‌زنی و مرور<br>تحلیل آزمون‌های آزمایشی و شناسایی نقاط ضعف<br>اصلاح مستمر برنامه بر اساس نتایج واقعی<br>پشتیبانی محدود روزانه برای حفظ انگیزه و نظم", notes: "این سرویس برای داوطلبانی است که نیاز به هدایت مستمر دارند." } },
+                    { name: "پشتیبانی تا روز کنکور (پکیج ویژه)", price: 1500000, vip: true, details: { title: "پشتیبانی تا روز کنکور (پکیج ویژه) — VIP", description: "پکیج جامع برنامه‌ریزی و پشتیبانی از شروع همکاری تا روز کنکور.", approach: "برنامه‌ریزی مرحله‌ای (بلندمدت، میان‌مدت، کوتاه‌مدت)<br>پایش مداوم عملکرد و اصلاح هفتگی برنامه<br>تحلیل حرفه‌ای آزمون‌ها و کارنامه‌ها<br>کنترل فرسودگی ذهنی، استرس و افت انگیزه<br>همراهی آموزشی تا روز آزمون اصلی", notes: "این پکیج مناسب داوطلبانی است که به دنبال حداکثر نتیجه با حداقل خطا هستند." } }
+                ]
+            },
+            {
+                id: 4,
+                title: "خدمات پاورپوینت و مشابه",
+                icon: "📊",
+                items: [
+                    { name: "طراحی و آماده‌سازی اسلاید حرفه‌ای", minPrice: 150000, maxPrice: 250000, isRange: true, details: { title: "طراحی و آماده‌سازی اسلاید حرفه‌ای", description: "طراحی و ویرایش اسلایدهای حرفه‌ای مطابق استانداردهای دانشگاهی، آموزشی و کنفرانسی؛ مناسب ارائه‌های کلاسی، دفاع پروژه، سمینار و پرزنت علمی.", approach: "تحلیل هدف ارائه (کلاسی، دفاع، کنفرانس، ارائه رسمی)<br>ساختاردهی منطقی محتوا (مقدمه، بدنه، جمع‌بندی)<br>طراحی بصری استاندارد با رعایت خوانایی، سلسله‌مراتب و هویت بصری<br>تبدیل متن‌های خام به اسلایدهای خلاصه، مفهومی و ارائه‌محور<br>طراحی و ترسیم نمودارها، جداول و تصویرسازی داده‌ها<br>رعایت اصول تایپوگرافی، رنگ‌بندی و چیدمان حرفه‌ای", notes: "این خدمت به‌گونه‌ای طراحی شده که اسلایدها هم برای ارائه شفاهی مؤثر باشند و هم به‌صورت مستقل قابل مطالعه باقی بمانند." } }
+                ]
+            },
+            {
+                id: 5,
+                title: "نگارش مقاله علمی (ISC / ISI)",
+                icon: "📑",
+                items: [
+                    { name: "مقاله پژوهشی داخلی (ISC)", minPrice: 6000000, maxPrice: 9000000, isRange: true, details: { title: "مقاله پژوهشی داخلی (ISC)", description: "نگارش کامل مقاله پژوهشی مطابق استاندارد مجلات علمی–پژوهشی داخلی (ISC) با تمرکز بر ساختار علمی صحیح و قابلیت پذیرش.", approach: "پالایش و نهایی‌سازی موضوع و سؤال پژوهشی<br>جست‌وجو و مرور نظام‌مند ادبیات پژوهش (Literature Review)<br>طراحی چارچوب نظری و فرضیات (در صورت نیاز)<br>تحلیل داده‌ها یا نتایج ارائه‌شده توسط سفارش‌دهنده<br>نگارش علمی بخش‌ها (چکیده، مقدمه، روش، یافته‌ها، بحث و نتیجه‌گیری)<br>فرمت‌بندی مطابق دستورالعمل مجله هدف", notes: "تمرکز این سرویس بر انسجام علمی، وضوح نگارش و رعایت معیارهای داوری داخلی است." } },
+                    { name: "مقاله ISI (سطح متوسط)", minPrice: 9500000, maxPrice: 13500000, isRange: true, details: { title: "مقاله ISI (سطح متوسط)", description: "نگارش مقاله علمی به زبان انگلیسی مطابق استاندارد مجلات ISI با سطح رقابتی متوسط.", approach: "تحلیل Scope و Aim مجله هدف پیش از شروع نگارش<br>نگارش مسئله‌محور با تأکید بر نوآوری و ارزش افزوده پژوهش<br>استفاده از منابع معتبر و به‌روز (Scopus / Web of Science)<br>نگارش آکادمیک روان و منطبق با زبان علمی بین‌المللی<br>تطبیق ساختار مقاله با Guidelines ژورنال<br>ویرایش تخصصی زبان و کاهش شباهت متنی (Similarity)", notes: "این سرویس مناسب دانشجویان تحصیلات تکمیلی و پژوهشگران فعال است." } },
+                    { name: "مقاله ISI سطح پیشرفته / Q1", minPrice: 13500000, maxPrice: 21500000, isRange: true, vip: true, details: { title: "مقاله ISI سطح پیشرفته / Q1 — VIP", description: "نگارش مقاله پیشرفته برای مجلات ISI سطح بالا (Q1/Q2) با تمرکز بر نوآوری علمی و استانداردهای سخت‌گیرانه داوری.", approach: "تحلیل عمیق خلأ پژوهشی (Research Gap Analysis)<br>طراحی دقیق ساختار مقاله متناسب با سطح ژورنال<br>نگارش تحلیلی و استدلال‌محور با تأکید بر Contribution پژوهش<br>تحلیل داده پیشرفته (در صورت نیاز) و تفسیر علمی نتایج<br>چندمرحله بازبینی تخصصی محتوا و زبان<br>آماده‌سازی Cover Letter حرفه‌ای (در صورت درخواست)", notes: "این سرویس برای پژوهش‌های رقابتی و رزومه‌ساز طراحی شده است." } }
+                ]
+            },
+            {
+                id: 6,
+                title: "پروپوزال و پایان‌نامه",
+                icon: "📋",
+                items: [
+                    { name: "پروپوزال کامل", minPrice: 2250000, maxPrice: 4500000, isRange: true, details: { title: "پروپوزال کامل", description: "تهیه و نگارش پروپوزال کامل مطابق آیین‌نامه‌های دانشگاهی و استانداردهای علمی مصوب.", approach: "انتخاب و پالایش موضوع متناسب با گرایش و ظرفیت علمی<br>تعریف مسئله پژوهش و تدوین سؤال‌ها و فرضیات<br>مرور نظام‌مند پیشینه پژوهش داخلی و خارجی<br>طراحی روش‌شناسی (جامعه آماری، نمونه‌گیری، ابزار گردآوری داده)<br>تعیین روش تحلیل داده و ساختار اجرایی پژوهش<br>نگارش کامل پروپوزال مطابق فرمت دانشگاه مقصد", notes: "تمرکز این خدمت بر قابلیت تصویب سریع و بدون اصلاحات اساسی است." } },
+                    { name: "پایان‌نامه کارشناسی", minPrice: 4500000, maxPrice: 9000000, isRange: true, details: { title: "پایان‌نامه کارشناسی", description: "ارائه خدمات نگارش و تکمیل پایان‌نامه کارشناسی با ساختار علمی استاندارد.", approach: "تنظیم چارچوب نظری و ساختار فصول<br>نگارش فصل‌های نظری و روش تحقیق<br>تحلیل داده‌ها (در صورت نیاز) و ارائه نتایج<br>نگارش فصل بحث و نتیجه‌گیری<br>فرمت‌بندی نهایی مطابق شیوه‌نامه دانشگاه", notes: "این سرویس متناسب با سطح علمی مقطع کارشناسی و با تمرکز بر وضوح و انسجام ارائه می‌شود." } },
+                    { name: "پایان‌نامه کارشناسی‌ارشد", minPrice: 7500000, maxPrice: 13500000, isRange: true, details: { title: "پایان‌نامه کارشناسی‌ارشد", description: "نگارش و تکمیل پایان‌نامه کارشناسی‌ارشد با رویکرد پژوهش‌محور و قابل استخراج مقاله.", approach: "تحلیل عمیق موضوع و تعیین چارچوب نظری پیشرفته<br>طراحی دقیق روش‌شناسی پژوهش<br>جمع‌آوری و تحلیل داده‌ها با نرم‌افزارهای تخصصی (در صورت نیاز)<br>تفسیر علمی یافته‌ها و مقایسه با پیشینه پژوهش<br>نگارش حرفه‌ای فصول با زبان علمی استاندارد<br>آماده‌سازی نسخه قابل دفاع", notes: "تمرکز این خدمت بر کیفیت علمی، انسجام منطقی و آمادگی دفاع است." } },
+                    { name: "رساله دکتری", minPrice: 13500000, maxPrice: 22500000, isRange: true, vip: true, details: { title: "رساله دکتری — VIP", description: "ارائه خدمات جامع نگارش و پشتیبانی رساله دکتری مطابق استانداردهای پیشرفته پژوهشی.", approach: "شناسایی خلأ پژوهشی و تعریف Contribution علمی<br>طراحی مدل مفهومی یا چارچوب تحلیلی پیشرفته<br>روش‌شناسی دقیق و قابل دفاع<br>تحلیل داده پیشرفته و تفسیر عمیق نتایج<br>نگارش تحلیلی و استدلال‌محور فصول<br>بازبینی چندمرحله‌ای علمی و زبانی", notes: "این سرویس برای پژوهش‌های سطح بالا و داوری‌های سخت‌گیرانه طراحی شده است." } }
+                ]
+            },
+            {
+                id: 7,
+                title: "تحلیل آماری و داده",
+                icon: "📈",
+                items: [
+                    { name: "پروژه‌های راهنمایی / متوسطه", minPrice: 225000, maxPrice: 525000, isRange: true, details: { title: "پروژه‌های راهنمایی / متوسطه", description: "انجام تحلیل‌های آماری پایه و داده‌محور متناسب با پروژه‌ها و تحقیقات دانش‌آموزی.", approach: "بررسی هدف پروژه و نوع داده‌ها<br>پاک‌سازی اولیه داده‌ها و بررسی خطاها<br>انتخاب روش‌های آماری ساده و قابل فهم<br>اجرای تحلیل‌ها و استخراج نتایج<br>تهیه جداول و نمودارهای آموزشی", notes: "تمرکز این خدمت بر سادگی، دقت و قابل‌درک‌بودن نتایج است." } },
+                    { name: "پروژه‌های کارشناسی", minPrice: 525000, maxPrice: 1125000, isRange: true, details: { title: "پروژه‌های کارشناسی", description: "تحلیل آماری پروژه‌ها و پایان‌نامه‌های مقطع کارشناسی با رعایت استانداردهای دانشگاهی.", approach: "بررسی فرضیات و سؤالات پژوهش<br>تحلیل توصیفی و استنباطی داده‌ها<br>اجرای آزمون‌های آماری متناسب با نوع متغیرها<br>کار با نرم‌افزارهای تخصصی (SPSS، Excel پیشرفته، R در سطح پایه)<br>تفسیر نتایج به زبان علمی و قابل استفاده در گزارش", notes: "این سرویس برای پروژه‌های درسی و تحقیقاتی مقطع کارشناسی طراحی شده است." } },
+                    { name: "کارشناسی‌ارشد / تحلیل‌های پیچیده", minPrice: 1125000, maxPrice: 2250000, isRange: true, details: { title: "کارشناسی‌ارشد / تحلیل‌های پیچیده", description: "تحلیل آماری پیشرفته برای پایان‌نامه‌ها و مقالات کارشناسی‌ارشد.", approach: "بررسی دقیق مدل مفهومی و فرضیات<br>انتخاب روش‌های آماری پیشرفته متناسب با داده‌ها<br>اجرای تحلیل‌ها در SPSS، R، Python، AMOS یا SmartPLS<br>تحلیل روایی و پایایی ابزارها<br>تفسیر علمی نتایج و آماده‌سازی خروجی مقاله‌محور", notes: "تمرکز این خدمت بر دقت روش‌شناختی و قابلیت دفاع علمی است." } },
+                    { name: "دکتری / مدل‌سازی ساختاری پیشرفته", minPrice: 2250000, maxPrice: 4500000, isRange: true, vip: true, details: { title: "دکتری / مدل‌سازی ساختاری پیشرفته — VIP", description: "ارائه خدمات تحلیل آماری و داده در سطح پیشرفته ویژه رساله‌های دکتری و مقالات سطح بالا.", approach: "بررسی عمیق مدل مفهومی و مسیرهای تحلیلی<br>اجرای مدل‌سازی معادلات ساختاری (SEM)<br>تحلیل پیشرفته با AMOS، SmartPLS، R یا Python<br>بررسی برازش مدل، شاخص‌ها و اثرات مستقیم/غیرمستقیم<br>تفسیر تحلیلی نتایج مطابق استاندارد ژورنال‌های علمی", notes: "این سرویس برای داوری‌های سخت‌گیرانه و پژوهش‌های رقابتی طراحی شده است." } }
+                ]
+            },
+            {
+                id: 8,
+                title: "پروژه‌ها و نرم‌افزارهای تخصصی",
+                icon: "💻",
+                items: [
+                    { name: "پروژه ساده", minPrice: 112500, maxPrice: 225000, isRange: true, details: { title: "پروژه ساده", description: "اجرای پروژه‌های ساده و تک‌مرحله‌ای دانشجویی با تمرکز بر صحت اجرا و تحویل استاندارد.", approach: "بررسی صورت‌مسئله و خروجی مورد انتظار<br>انتخاب ابزار مناسب (Excel، SPSS، MATLAB یا Python در سطح پایه)<br>پیاده‌سازی مستقیم و بدون پیچیدگی غیرضروری<br>تست نهایی و اطمینان از صحت نتایج<br>تحویل فایل نهایی به‌همراه توضیح کوتاه", notes: "این سرویس مناسب پروژه‌های تمرینی، کلاسی و تحویل‌های سریع است." } },
+                    { name: "پروژه متوسط", minPrice: 375000, maxPrice: 750000, isRange: true, details: { title: "پروژه متوسط", description: "اجرای پروژه‌های چندبخشی با نیاز به تحلیل، کدنویسی یا پردازش داده در سطح متوسط.", approach: "تحلیل دقیق مسئله و طراحی ساختار حل<br>پیاده‌سازی مرحله‌ای پروژه<br>استفاده از نرم‌افزارهای تخصصی (MATLAB، Python، SPSS، Excel پیشرفته و ابزارهای رشته‌ای)<br>مستندسازی کدها و مراحل اجرا<br>ارائه خروجی قابل ارائه دانشگاهی", notes: "این سرویس برای پروژه‌هایی طراحی شده که نیاز به دقت فنی و انسجام دارند." } },
+                    { name: "پروژه تخصصی / چندمرحله‌ای", minPrice: 750000, maxPrice: 1875000, isRange: true, vip: true, details: { title: "پروژه تخصصی / چندمرحله‌ای — VIP", description: "اجرای پروژه‌های تخصصی، تحلیلی یا چندمرحله‌ای با ساختار فنی پیشرفته.", approach: "تحلیل عمیق مسئله و طراحی معماری پروژه<br>فازبندی پروژه و تعیین نقاط کنترل<br>پیاده‌سازی الگوریتم‌ها، تحلیل‌ها یا مدل‌ها<br>تست، اعتبارسنجی نتایج و بهینه‌سازی<br>مستندسازی کامل فنی و تحلیلی<br>برگزاری جلسه رفع اشکال یا توضیح پروژه (در صورت نیاز)", notes: "این سرویس مناسب پروژه‌های مهم، نمره‌ساز و حساس دانشگاهی است." } }
+                ]
+            },
+            {
+                id: 9,
+                title: "پکیج‌های آموزشی و رفع اشکال",
+                icon: "🧠",
+                items: [
+                    { name: "راهنمایی — پکیج کامل با رفع اشکال", price: 1000000, details: { title: "راهنمایی — پکیج کامل با رفع اشکال", description: "پکیج آموزشی جامع ویژه مقطع راهنمایی همراه با آموزش مفهومی و رفع اشکال مستمر.", approach: "آموزش مفهومی مطابق سرفصل‌های رسمی آموزش‌وپرورش<br>ارائه جزوه‌های جمع‌بندی و طبقه‌بندی‌شده<br>تعیین تمرین و تکالیف کنترلی<br>برگزاری جلسات رفع اشکال منظم<br>پایش پیشرفت و اصلاح مسیر آموزشی", notes: "تمرکز این پکیج بر تثبیت مفاهیم پایه و جلوگیری از ضعف‌های انباشته است." } },
+                    { name: "راهنمایی — بدون رفع اشکال", price: 500000, details: { title: "راهنمایی — بدون رفع اشکال", description: "بسته آموزشی آماده مطالعه برای دانش‌آموزانی که نیاز به پشتیبانی مستقیم ندارند.", approach: "ارائه محتوای آموزشی خلاصه و کاربردی<br>جزوه‌های نکته‌محور و نمونه‌سؤالات منتخب<br>فیلم‌های آموزشی فشرده<br>مناسب مرور و جمع‌بندی مستقل", notes: "این پکیج برای دانش‌آموزان منظم و خودخوان طراحی شده است." } },
+                    { name: "دبیرستان (غیرکنکوری)", price: 1500000, details: { title: "دبیرستان (غیرکنکوری)", description: "پکیج آموزشی ویژه دروس دبیرستان با تمرکز بر امتحانات مدرسه.", approach: "تدریس مفهومی و خط‌به‌خط کتاب درسی<br>تحلیل نمونه‌سؤالات امتحانی<br>ارائه جزوات استاندارد و تمرین‌های هدفمند<br>جلسات رفع اشکال برنامه‌ریزی‌شده<br>تمرکز بر نمره‌آوری و آمادگی امتحانی", notes: "این پکیج مناسب دانش‌آموزانی است که هدف اصلی آن‌ها نمرات مدرسه است." } },
+                    { name: "دبیرستان — بدون رفع اشکال", price: 700000, details: { title: "دبیرستان — بدون رفع اشکال", description: "بسته آموزشی دبیرستانی برای مرور و جمع‌بندی بدون پشتیبانی مستقیم.", approach: "جزوه‌های خلاصه و امتحان‌محور<br>نمونه‌سؤالات منتخب همراه با پاسخ تشریحی<br>فیلم‌های جمع‌بندی<br>مناسب شب امتحان یا مرور سریع", notes: "این سرویس برای استفاده مستقل طراحی شده است." } },
+                    { name: "مباحث کنکوری", price: 2000000, details: { title: "مباحث کنکوری", description: "پکیج آموزشی تخصصی مباحث کنکوری همراه با آموزش و رفع اشکال.", approach: "آموزش مفهومی مباحث پرتکرار کنکور<br>تحلیل تیپ‌بندی سوالات کنکوری<br>ارائه تکنیک‌های تست‌زنی<br>آزمون‌های دوره‌ای و تحلیل نتایج<br>جلسات رفع اشکال و پاسخ‌گویی هدفمند", notes: "تمرکز این پکیج بر افزایش تسلط و مهارت تست‌زنی است." } },
+                    { name: "مباحث کنکوری — بدون رفع اشکال", minPrice: 1200000, maxPrice: 1500000, isRange: true, details: { title: "مباحث کنکوری — بدون رفع اشکال", description: "بسته آموزشی کنکوری بدون پشتیبانی برای مرور هدفمند مباحث.", approach: "جزوه‌های نکته‌محور و خلاصه<br>مجموعه تست‌های منتخب با پاسخ تشریحی<br>فیلم‌های آموزشی فشرده<br>مناسب داوطلبان خودخوان و جمع‌بندی نهایی", notes: "این بسته آموزشی برای افرادی که خودشان مطالعه می‌کنند مناسب است." } },
+                    { name: "پکیج ویژه کامل کنکور", price: 3000000, vip: true, details: { title: "پکیج ویژه کامل کنکور — VIP", description: "پکیج جامع آموزش، تمرین و رفع اشکال برای آمادگی کامل کنکور.", approach: "آموزش کامل مباحث کنکوری از پایه تا پیشرفته<br>برنامه‌ریزی مطالعاتی هماهنگ با پکیج<br>آزمون‌های آنلاین دوره‌ای<br>تحلیل دقیق عملکرد داوطلب<br>رفع اشکال مستمر و هدفمند<br>گزارش پیشرفت و اصلاح مسیر آموزشی", notes: "این پکیج برای داوطلبانی طراحی شده که هدف آن‌ها حداکثر نتیجه در کنکور است." } }
+                ]
+            },
+            {
+                id: 10,
+                title: "ترجمه و ویرایش تخصصی",
+                icon: "🌍",
+                items: [
+                    { name: "ترجمه تخصصی", minPrice: 750000, maxPrice: 1500000, isRange: true, details: { title: "ترجمه تخصصی", description: "ترجمه تخصصی متون علمی، دانشگاهی و پژوهشی با حفظ دقت مفهومی و اصطلاحات تخصصی رشته.", approach: "ارزیابی اولیه متن و تعیین سطح تخصص<br>تخصیص مترجم آشنا با حوزه موضوعی متن<br>ترجمه مفهومی (نه تحت‌اللفظی) با حفظ ساختار علمی<br>تطبیق اصطلاحات با ادبیات رایج رشته<br>بازخوانی نهایی جهت روان‌سازی و یکدستی متن", notes: "این سرویس مناسب مقالات علمی، پایان‌نامه‌ها و متون تخصصی است." } },
+                    { name: "ویرایش تخصصی (علمی و زبانی)", minPrice: 75000, maxPrice: 150000, isRange: true, details: { title: "ویرایش تخصصی (علمی و زبانی)", description: "ویرایش تخصصی متون علمی به‌منظور بهبود زبان، ساختار و استاندارد نگارشی.", approach: "اصلاح نگارشی، دستوری و علائم نگارشی<br>بهبود انسجام جملات و پاراگراف‌ها<br>اصلاح زبان علمی و آکادمیک<br>یکسان‌سازی اصطلاحات تخصصی<br>آماده‌سازی متن برای داوری یا ارائه رسمی", notes: "این سرویس برای متون فارسی و انگلیسی قابل ارائه است." } },
+                    { name: "بسته ترجمه مقاله", minPrice: 2250000, maxPrice: 3750000, isRange: true, details: { title: "بسته ترجمه مقاله", description: "پکیج کامل ترجمه مقاله علمی همراه با کنترل کیفیت تخصصی.", approach: "ترجمه کامل مقاله توسط مترجم تخصصی<br>بازبینی علمی و زبانی<br>بررسی یکپارچگی اصطلاحات و سبک نگارش<br>آماده‌سازی نسخه قابل ویرایش و نسخه نهایی", notes: "این پکیج مناسب مقالات آماده سابمیت است." } },
+                    { name: "ویرایش مقاله علمی", minPrice: 750000, maxPrice: 1875000, isRange: true, details: { title: "ویرایش مقاله علمی", description: "ویرایش کامل مقاله علمی مطابق استاندارد مجلات داخلی و بین‌المللی.", approach: "ویرایش تخصصی زبان علمی<br>بهبود ساختار استدلال و جریان متن<br>اصلاح عبارات نامأنوس یا غیرآکادمیک<br>تطبیق متن با الزامات ژورنال هدف<br>آماده‌سازی برای سابمیت یا ریسابمیت", notes: "این سرویس برای ارتقای کیفیت مقالات علمی قبل از ارسال به مجلات طراحی شده است." } }
+                ]
+            },
+            {
+                id: 11,
+                title: "پکیج‌های ویژه امتحانات و خدمات VIP (شب امتحان)",
+                icon: "⭐",
+                items: [
+                    { name: "هر امتحان مقطع راهنمایی — بدون رفع اشکال", price: 150000, details: { title: "هر امتحان مقطع راهنمایی — بدون رفع اشکال", description: "ارسال جزوهٔ جمع‌بندی، نمونه‌سؤالات منتخب و فیلم‌های تدریس فشرده مناسب شب امتحان.", approach: "جمع‌بندی نکات کلیدی و مباحث پرتکرار<br>ارائه نمونه‌سؤالات امتحانی مشابه<br>تمرکز بر مرور سریع و یادآوری مفاهیم", notes: "این بسته برای دانش‌آموزانی مناسب است که به مطالعه مستقل و سریع نیاز دارند." } },
+                    { name: "هر امتحان مقطع راهنمایی — با رفع اشکال", price: 250000, details: { title: "هر امتحان مقطع راهنمایی — با رفع اشکال", description: "علاوه بر بسته جمع‌بندی، یک جلسه رفع اشکال یک‌ساعته برای پاسخ به پرسش‌ها ارائه می‌شود.", approach: "آموزش نکات کلیدی و تکنیک‌های مرور سریع<br>پاسخ‌گویی به سؤالات شب امتحان<br>بررسی مشکلات دانش‌آموز درکوتاه‌ترین زمان ممکن", notes: "این سرویس برای دانش‌آموزانی است که نیاز به پشتیبانی مستقیم و رفع ابهام دارند." } },
+                    { name: "دبیرستان — دروس عمومی بدون رفع اشکال", price: 200000, details: { title: "دبیرستان — دروس عمومی بدون رفع اشکال", description: "ارسال جزوهٔ جمع‌بندی و نمونه‌سؤالات منتخب برای مرور دروس عمومی شب امتحان.", approach: "تمرکز بر مفاهیم کلیدی دروس عمومی<br>ارائه محتوای آماده مرور سریع و مؤثر<br>مناسب شب امتحان بدون نیاز به پشتیبانی مستقیم", notes: "این بسته برای مرور سریع دروس عمومی طراحی شده است." } },
+                    { name: "دبیرستان — دروس تخصصی بدون رفع اشکال", price: 250000, details: { title: "دبیرستان — دروس تخصصی بدون رفع اشکال", description: "بسته جمع‌بندی تخصصی شب امتحان با تمرکز بر نکات کلیدی هر درس.", approach: "تحلیل نمونه‌سؤالات امتحانی و جمع‌بندی نکات پرتکرار<br>ارائه فایل‌های قابل مرور سریع<br>تمرکز بر کاهش زمان مطالعه با بیشترین بازده", notes: "این بسته برای دروس تخصصی و فنی طراحی شده است." } },
+                    { name: "دبیرستان — دروس عمومی با رفع اشکال", price: 300000, details: { title: "دبیرستان — دروس عمومی با رفع اشکال", description: "علاوه بر بسته جمع‌بندی، جلسه رفع اشکال و پشتیبانی کوتاه ارائه می‌شود.", approach: "آموزش نکات کلیدی و جمع‌بندی سریع<br>پاسخ به سوالات و رفع ابهام<br>پشتیبانی آنلاین محدود در بازهٔ زمانی مشخص", notes: "این سرویس برای دانش‌آموزانی که نیاز به راهنمایی اضافی دارند مناسب است." } },
+                    { name: "دبیرستان — دروس تخصصی با رفع اشکال", price: 350000, details: { title: "دبیرستان — دروس تخصصی با رفع اشکال", description: "ارسال جزوه و نمونه‌سؤالات تخصصی، به همراه یک جلسه رفع اشکال و پشتیبانی آنلاین.", approach: "مرور نکات کلیدی دروس تخصصی<br>تحلیل نمونه‌سؤالات و نکات کاربردی برای شب امتحان<br>پشتیبانی آنلاین کوتاه و هدفمند", notes: "این سرویس برای دروس تخصصی که نیاز به توضیح اضافی دارند طراحی شده است." } },
+                    { name: "امتحان نهایی / هماهنگ کشوری یا استانی (راهنمایی)", price: 400000, vip: true, details: { title: "امتحان نهایی / هماهنگ کشوری یا استانی (راهنمایی) — VIP", description: "بسته VIP برای آمادگی نهایی، شامل جزوهٔ جمع‌بندی، نمونه‌سؤالات و پشتیبانی آنلاین در بازه تعیین‌شده.", approach: "جمع‌بندی حرفه‌ای و هدفمند مباحث امتحانی<br>پاسخ به سؤالات دانش‌آموز در بازه آنلاین مشخص<br>یک جلسه رفع اشکال اختصاصی<br>تمرکز بر افزایش تسلط و اعتماد به نفس شب امتحان", notes: "این بسته برای دانش‌آموزانی طراحی شده که هدفشان حداکثر نتیجه و کمترین اضطراب در شب امتحان است." } },
+                    { name: "امتحان نهایی / هماهنگ کشوری یا استانی (دبیرستان)", price: 500000, vip: true, details: { title: "امتحان نهایی / هماهنگ کشوری یا استانی (دبیرستان) — VIP", description: "بسته VIP برای آمادگی نهایی دبیرستان، شامل تمام خدمات ویژه و پشتیبانی کامل.", approach: "جمع‌بندی حرفه‌ای و هدفمند مباحث امتحانی<br>پاسخ به سؤالات دانش‌آموز در بازه آنلاین مشخص<br>یک جلسه رفع اشکال اختصاصی<br>تمرکز بر افزایش تسلط و اعتماد به نفس شب امتحان<br>تحلیل نمونه‌سؤالات سال‌های گذشته", notes: "این بسته برای دانش‌آموزانی طراحی شده که هدفشان نمرات عالی در امتحانات نهایی است." } }
+                ]
+            }
+        ];
+
+        // =================================================================
+        // 6. متغیرهای عمومی
+        // =================================================================
+        let orders = [];
+        let selectedPrices = {};
+
+        // =================================================================
+        // 7. توابع کمکی
+        // =================================================================
+        function formatPrice(price) {
+            if (price === 0) return "رایگان";
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " تومان";
+        }
+
+        function loadImages() {
+            const profileImg = document.getElementById('profileImage');
+            const img1 = new Image();
+            img1.onload = function() {
+                profileImg.style.backgroundImage = `url('${PROFILE_IMAGE_URL}')`;
+                profileImg.style.backgroundSize = 'cover';
+                profileImg.style.backgroundPosition = 'center';
+                profileImg.classList.add('loaded');
+            };
+            img1.onerror = function() {
+                profileImg.innerHTML = '<div class="image-placeholder"><i class="fas fa-user-circle placeholder-icon"></i><span class="placeholder-text">زرین‌اکزم</span></div>';
+            };
+            img1.src = PROFILE_IMAGE_URL;
+            
+            const goldenImg = document.getElementById('goldenImage');
+            const mainImage = new Image();
+            mainImage.onload = function() {
+                goldenImg.style.backgroundImage = `url('${GOLDEN_IMAGE_URL}')`;
+                goldenImg.style.backgroundSize = 'contain';
+                goldenImg.style.backgroundPosition = 'center';
+                goldenImg.style.backgroundRepeat = 'no-repeat';
+                goldenImg.classList.add('loaded');
+            };
+            mainImage.onerror = function() {
+                goldenImg.innerHTML = '<div class="image-placeholder"><i class="fas fa-gem placeholder-icon"></i><span class="placeholder-text">زرین‌اکزم<br>مثلث موفقیت</span></div>';
+            };
+            mainImage.src = GOLDEN_IMAGE_URL;
+        }
+
+        // =================================================================
+        // 8. رندر خدمات (با تخفیف بخش آزمون‌یار)
+        // =================================================================
+        function renderServices() {
+            const container = document.getElementById('services-container');
+            container.innerHTML = '';
+            
+            services.forEach(service => {
+                const serviceSection = document.createElement('div');
+                serviceSection.className = 'service-section fade-in';
+                let serviceHTML = '';
+                
+                if (service.id === 1) {
+                    serviceHTML += `
+                        <div class="discount-banner">
+                            <h3>🔥 تخفیف ویژهٔ خدمات آزمون‌یار</h3>
+                            <p>تخفیف <span class="highlight-discount">۲۵٪</span> خدمات این بخش بدلیل حضور پرشور شما عزیزان</p>
+                            <p>توجه: در صورت استفاده از خدمات این بخش توسط فرد معرفی شده بوسیله شما تخفیف <span class="highlight-discount">۵۰٪</span> برای شما لحاظ می شود!</p>
+                            <p class="limited">!!مدت تخفیفات بشدت محدود</p>
+                            <p style="font-size: 1.3rem; font-weight: 700; color: var(--gold-light);">فرصت را غنیمت شمارید!!</p>
+                        </div>
+                    `;
+                }
+                
+                serviceHTML += `<h2 class="section-title">${service.icon} ${service.id}. ${service.title}</h2><div class="service-items">`;
+                
+                service.items.forEach((item, index) => {
+                    const itemId = `service-${service.id}-${index}`;
+                    let discountedPrice = null;
+                    let originalPrice = null;
+                    let showDiscount = false;
+                    if (service.id === 1 && item.price !== undefined && item.price > 0) {
+                        originalPrice = item.price;
+                        discountedPrice = Math.round(originalPrice * 0.75);
+                        showDiscount = true;
+                    }
+                    
+                    const priceDisplay = item.isRange ? 
+                        `${formatPrice(item.minPrice)} - ${formatPrice(item.maxPrice)}` : 
+                        (item.vip ? `<span class="vip-badge">VIP</span> ${formatPrice(item.price)}` : 
+                        (item.priceText || formatPrice(item.price)));
+                    
+                    let priceHTML = '';
+                    if (showDiscount && discountedPrice !== null) {
+                        priceHTML = `<span class="old-price">${formatPrice(originalPrice)}</span><span class="new-price">${formatPrice(discountedPrice)}</span><span class="discount-tag">۲۵٪ تخفیف</span>`;
+                    } else {
+                        priceHTML = `<span class="price-value">${priceDisplay}</span>`;
+                    }
+                    
+                    if (item.isRange && !selectedPrices[itemId]) {
+                        selectedPrices[itemId] = item.minPrice;
+                    }
+                    
+                    serviceHTML += `<div class="service-card" data-item-id="${itemId}">
+                        <h3 class="service-name">${item.vip ? '<span class="vip-badge">VIP</span>' : ''} ${item.name}</h3>
+                        <div class="service-price">قیمت: ${priceHTML}</div>`;
+                    
+                    if (item.isRange) {
+                        const range = item.maxPrice - item.minPrice;
+                        const step1 = item.minPrice;
+                        const step2 = item.minPrice + Math.round(range * 0.25);
+                        const step3 = item.minPrice + Math.round(range * 0.5);
+                        const step4 = item.minPrice + Math.round(range * 0.75);
+                        const step5 = item.maxPrice;
+                        
+                        serviceHTML += `<div class="price-selector" id="selector-${itemId}">
+                            <div class="selector-title">انتخاب قیمت دلخواه:</div>
+                            <div class="price-range-display"><span>حداقل: ${formatPrice(item.minPrice)}</span><span>حداکثر: ${formatPrice(item.maxPrice)}</span></div>
+                            <div class="price-input-container">
+                                <input type="number" min="${item.minPrice}" max="${item.maxPrice}" step="1000" value="${selectedPrices[itemId]}" class="custom-price-input" id="price-input-${itemId}" onchange="updateCustomPrice('${itemId}', ${item.minPrice}, ${item.maxPrice})">
+                            </div>
+                            <div class="price-steps">
+                                <div class="price-step ${selectedPrices[itemId] === step1 ? 'selected' : ''}" onclick="selectPriceStep('${itemId}', ${step1}, ${item.minPrice}, ${item.maxPrice})">${formatPrice(step1)}<span class="step-label">حداقل</span></div>
+                                <div class="price-step ${selectedPrices[itemId] === step2 ? 'selected' : ''}" onclick="selectPriceStep('${itemId}', ${step2}, ${item.minPrice}, ${item.maxPrice})">${formatPrice(step2)}<span class="step-label">پایین</span></div>
+                                <div class="price-step ${selectedPrices[itemId] === step3 ? 'selected' : ''}" onclick="selectPriceStep('${itemId}', ${step3}, ${item.minPrice}, ${item.maxPrice})">${formatPrice(step3)}<span class="step-label">متوسط</span></div>
+                                <div class="price-step ${selectedPrices[itemId] === step4 ? 'selected' : ''}" onclick="selectPriceStep('${itemId}', ${step4}, ${item.minPrice}, ${item.maxPrice})">${formatPrice(step4)}<span class="step-label">بالا</span></div>
+                                <div class="price-step ${selectedPrices[itemId] === step5 ? 'selected' : ''}" onclick="selectPriceStep('${itemId}', ${step5}, ${item.minPrice}, ${item.maxPrice})">${formatPrice(step5)}<span class="step-label">حداکثر</span></div>
+                            </div>
+                            <button class="confirm-price-btn" id="confirm-btn-${itemId}" onclick="confirmPrice('${itemId}', '${service.title}: ${item.name.replace(/'/g, "\\'")}')"><i class="fas fa-check-circle"></i> تایید این قیمت</button>
+                        </div>`;
+                    }
+                    
+                    const orderPrice = (showDiscount && discountedPrice !== null) ? discountedPrice : (item.isRange ? selectedPrices[itemId] : item.price);
+                    
+                    serviceHTML += `<div class="action-buttons">
+                        <button class="add-btn" id="add-btn-${itemId}" onclick="addToOrder('${itemId}', '${service.title}: ${item.name.replace(/'/g, "\\'")}', ${orderPrice}, ${item.isRange})" ${item.isRange ? 'disabled' : ''}><i class="fas fa-plus"></i> افزودن</button>
+                        <button class="cancel-btn" onclick="removeFromOrder('${itemId}')"><i class="fas fa-times"></i> لغو</button>
+                    </div>
+                    <button class="details-btn" onclick="showServiceDetails('${itemId}')"><i class="fas fa-info-circle"></i> توضیحات</button>
+                </div>`;
+                });
+                
+                serviceHTML += `</div>`;
+                serviceSection.innerHTML = serviceHTML;
+                container.appendChild(serviceSection);
+            });
+        }
+
+        // =================================================================
+        // 9. توابع مربوط به خدمات (مودال، سفارش و ...)
+        // =================================================================
+        function showServiceDetails(itemId) {
+            let serviceDetails = null;
+            let serviceTitle = "";
+            services.forEach(service => {
+                service.items.forEach((item, index) => {
+                    const currentItemId = `service-${service.id}-${index}`;
+                    if (currentItemId === itemId && item.details) {
+                        serviceDetails = item.details;
+                        serviceTitle = service.title;
+                    }
+                });
+            });
+            if (!serviceDetails) return;
+            document.getElementById('modalServiceTitle').textContent = `${serviceTitle}: ${serviceDetails.title}`;
+            let detailsHTML = `
+                <div class="modal-section"><h4 class="modal-section-title">توضیحات خدمات:</h4><p>${serviceDetails.description}</p></div>
+                <div class="modal-section"><h4 class="modal-section-title">رویکرد تخصصی و روش اجرا:</h4><p>${serviceDetails.approach.replace(/<br>/g, '<br>• ')}</p></div>
+                <div class="modal-section"><h4 class="modal-section-title">توضیحات تکمیلی:</h4><p>${serviceDetails.notes}</p></div>
+            `;
+            document.getElementById('modalServiceDetails').innerHTML = detailsHTML;
+            document.getElementById('serviceModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('serviceModal');
+            if (event.target === modal) closeModal();
+        }
+
+        function updateCustomPrice(itemId, minPrice, maxPrice) {
+            const input = document.getElementById(`price-input-${itemId}`);
+            if (!input) return;
+            let value = parseInt(input.value) || minPrice;
+            if (value < minPrice) value = minPrice;
+            if (value > maxPrice) value = maxPrice;
+            value = Math.round(value / 1000) * 1000;
+            input.value = value;
+            selectedPrices[itemId] = value;
+            resetPriceSteps(itemId);
+            const confirmBtn = document.getElementById(`confirm-btn-${itemId}`);
+            const addBtn = document.getElementById(`add-btn-${itemId}`);
+            if (confirmBtn && confirmBtn.classList.contains('confirmed')) {
+                confirmBtn.classList.remove('confirmed');
+                confirmBtn.innerHTML = '<i class="fas fa-check-circle"></i> تایید این قیمت';
+                if (addBtn) addBtn.disabled = true;
+            }
+        }
+
+        function selectPriceStep(itemId, price, minPrice, maxPrice) {
+            selectedPrices[itemId] = price;
+            const input = document.getElementById(`price-input-${itemId}`);
+            if (input) input.value = price;
+            resetPriceSteps(itemId);
+            const steps = document.querySelectorAll(`#selector-${itemId} .price-step`);
+            steps.forEach(step => {
+                const stepPrice = parseInt(step.textContent.replace(/,/g, ''));
+                if (stepPrice === price) step.classList.add('selected');
+            });
+            const confirmBtn = document.getElementById(`confirm-btn-${itemId}`);
+            const addBtn = document.getElementById(`add-btn-${itemId}`);
+            if (confirmBtn && confirmBtn.classList.contains('confirmed')) {
+                confirmBtn.classList.remove('confirmed');
+                confirmBtn.innerHTML = '<i class="fas fa-check-circle"></i> تایید این قیمت';
+                if (addBtn) addBtn.disabled = true;
+            }
+        }
+
+        function resetPriceSteps(itemId) {
+            const steps = document.querySelectorAll(`#selector-${itemId} .price-step`);
+            steps.forEach(step => step.classList.remove('selected'));
+        }
+
+        function confirmPrice(itemId, name) {
+            const currentPrice = selectedPrices[itemId];
+            const addBtn = document.getElementById(`add-btn-${itemId}`);
+            const confirmBtn = document.getElementById(`confirm-btn-${itemId}`);
+            if (addBtn && confirmBtn) {
+                addBtn.disabled = false;
+                addBtn.setAttribute('onclick', `addToOrder('${itemId}', '${name}', ${currentPrice}, true)`);
+                confirmBtn.classList.add('confirmed');
+                confirmBtn.innerHTML = '<i class="fas fa-check-circle"></i> قیمت تأیید شد!';
+            }
+        }
+
+        function addToOrder(id, name, price, isRangeItem = false) {
+            if (orders.find(order => order.id === id)) {
+                alert('این خدمت قبلاً به سبد سفارش اضافه شده است.');
+                return;
+            }
+            orders.push({ id, name, price, isRangeItem });
+            updateOrderList();
+            const addBtn = document.getElementById(`add-btn-${id}`);
+            if (addBtn) {
+                addBtn.innerHTML = '<i class="fas fa-check"></i> افزوده شد';
+                addBtn.disabled = true;
+                if (isRangeItem) {
+                    const selector = document.getElementById(`selector-${id}`);
+                    if (selector) selector.style.display = 'block';
+                }
+            }
+        }
+
+        function removeFromOrder(id) {
+            orders = orders.filter(order => order.id !== id);
+            updateOrderList();
+            const addBtn = document.getElementById(`add-btn-${id}`);
+            if (addBtn) {
+                addBtn.innerHTML = '<i class="fas fa-plus"></i> افزودن';
+                addBtn.disabled = false;
+                const selector = document.getElementById(`selector-${id}`);
+                const confirmBtn = document.getElementById(`confirm-btn-${id}`);
+                if (selector) selector.style.display = 'none';
+                if (confirmBtn) {
+                    confirmBtn.classList.remove('confirmed');
+                    confirmBtn.innerHTML = '<i class="fas fa-check-circle"></i> تایید این قیمت';
+                }
+            }
+        }
+
+        function updateOrderList() {
+            const orderList = document.getElementById('order-list');
+            const totalPriceElement = document.getElementById('total-price');
+            if (orders.length === 0) {
+                orderList.innerHTML = '<p id="empty-order" style="text-align: center; color: #888; padding: 20px;">هنوز خدمتی به سبد سفارش اضافه نکرده‌اید.</p>';
+                totalPriceElement.textContent = '0 تومان';
+                return;
+            }
+            const emptyOrder = document.getElementById('empty-order');
+            if (emptyOrder) emptyOrder.remove();
+            let orderHTML = '';
+            let totalPrice = 0;
+            orders.forEach(order => {
+                orderHTML += `<div class="order-item"><span class="order-item-name">${order.name}</span><span class="order-item-price">${formatPrice(order.price)}</span></div>`;
+                totalPrice += order.price;
+            });
+            orderList.innerHTML = orderHTML;
+            totalPriceElement.textContent = formatPrice(totalPrice);
+        }
+
+        // =================================================================
+        // 10. بخش تیم و گالری
+        // =================================================================
+        function renderTeamGallery() {
+            const track = document.getElementById('galleryTrack');
+            track.innerHTML = '';
+            
+            teamMembers.forEach((member, index) => {
+                const card = document.createElement('div');
+                card.className = 'team-card';
+                card.dataset.index = index;
+                
+                const img = document.createElement('img');
+                img.className = 'card-img';
+                img.loading = 'lazy';
+                img.alt = member.name;
+                img.src = teamImages[index] || '';
+                img.onerror = function() {
+                    this.style.display = 'none';
+                    const fallback = document.createElement('div');
+                    fallback.className = 'card-img';
+                    fallback.style.display = 'flex';
+                    fallback.style.alignItems = 'center';
+                    fallback.style.justifyContent = 'center';
+                    fallback.style.background = 'linear-gradient(135deg, #0a1a2f, #1a2f4a)';
+                    fallback.style.color = '#00f5d4';
+                    fallback.style.fontSize = '2rem';
+                    fallback.style.fontWeight = '700';
+                    fallback.textContent = member.name.charAt(0);
+                    card.prepend(fallback);
+                };
+                card.appendChild(img);
+                
+                const nameEl = document.createElement('div');
+                nameEl.className = 'card-name';
+                nameEl.textContent = member.name;
+                card.appendChild(nameEl);
+                
+                const profEl = document.createElement('div');
+                profEl.className = 'card-prof';
+                profEl.textContent = member.title;
+                card.appendChild(profEl);
+                
+                const chevronContainer = document.createElement('div');
+                chevronContainer.className = 'chevron-container';
+                for (let i = 0; i < 3; i++) {
+                    const chev = document.createElement('div');
+                    chev.className = 'chevron';
+                    chev.innerHTML = '︿';
+                    chevronContainer.appendChild(chev);
+                }
+                card.appendChild(chevronContainer);
+                
+                card.addEventListener('click', () => openProfile(index));
+                track.appendChild(card);
+            });
+        }
+
+        // =================================================================
+        // 11. پنل پروفایل
+        // =================================================================
+        let currentProfileIndex = null;
+
+        function openProfile(index) {
+            currentProfileIndex = index;
+            const member = teamMembers[index];
+            const img = teamImages[index] || '';
+            
+            document.getElementById('panelImg').src = img;
+            document.getElementById('panelImg').onerror = function() {
+                this.style.display = 'none';
+                const fallback = document.createElement('div');
+                fallback.style.width = '140px';
+                fallback.style.height = '140px';
+                fallback.style.borderRadius = '50%';
+                fallback.style.background = 'linear-gradient(135deg, #0a1a2f, #1a2f4a)';
+                fallback.style.color = '#00f5d4';
+                fallback.style.fontSize = '4rem';
+                fallback.style.display = 'flex';
+                fallback.style.alignItems = 'center';
+                fallback.style.justifyContent = 'center';
+                fallback.style.margin = '0 auto 16px';
+                fallback.textContent = member.name.charAt(0);
+                this.parentNode.prepend(fallback);
+            };
+            
+            document.getElementById('panelName').textContent = member.name;
+            document.getElementById('panelTitle').textContent = member.title;
+            document.getElementById('panelUni').textContent = member.university;
+            document.getElementById('panelDept').textContent = member.department;
+            document.getElementById('panelPos').textContent = member.position;
+            document.getElementById('panelBio').textContent = member.bio;
+            document.getElementById('panelSlogan').textContent = member.slogan;
+            
+            const gaugesContainer = document.getElementById('gaugesContainer');
+            gaugesContainer.innerHTML = '';
+            
+            const gaugesData = [
+                { label: 'رضایت‌مندی شما', value: member.satisfaction, max: 5, decimals: 1 },
+                { label: 'تبحر علمی', value: member.expertise, max: 10, decimals: 1 },
+                { label: 'امتیاز زرین اکزم', value: member.zarinScore, max: 10, decimals: 1 }
+            ];
+            
+            gaugesData.forEach(g => {
+                const item = document.createElement('div');
+                item.className = 'gauge-item';
+                
+                const header = document.createElement('div');
+                header.className = 'gauge-header';
+                const label = document.createElement('span');
+                label.className = 'gauge-label';
+                label.textContent = g.label;
+                const val = document.createElement('span');
+                val.className = 'gauge-value';
+                val.textContent = g.value.toFixed(g.decimals) + ' / ' + g.max;
+                header.appendChild(label);
+                header.appendChild(val);
+                item.appendChild(header);
+                
+                const track = document.createElement('div');
+                track.className = 'gauge-track';
+                const fill = document.createElement('div');
+                fill.className = 'gauge-fill';
+                fill.style.width = '0%';
+                track.appendChild(fill);
+                item.appendChild(track);
+                gaugesContainer.appendChild(item);
+            });
+            
+            const overlay = document.getElementById('profilePanelOverlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            setTimeout(() => {
+                const fills = document.querySelectorAll('.gauge-fill');
+                fills.forEach((fill, idx) => {
+                    const gData = gaugesData[idx];
+                    const percent = (gData.value / gData.max) * 100;
+                    setTimeout(() => {
+                        fill.style.width = percent + '%';
+                    }, 200 + idx * 200);
+                });
+            }, 300);
+        }
+
+        function closeProfile() {
+            document.getElementById('profilePanelOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            currentProfileIndex = null;
+        }
+
+        document.getElementById('panelCloseBtn').addEventListener('click', closeProfile);
+        document.getElementById('profilePanelOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeProfile();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeProfile();
+        });
+
+        // =================================================================
+        // 12. گالری با قابلیت کشیدن و اسکرول
+        // =================================================================
+        function initGalleryDrag() {
+            const track = document.getElementById('galleryTrack');
+            let isDown = false;
+            let startX = 0;
+            let scrollLeft = 0;
+            
+            track.addEventListener('mousedown', (e) => {
+                isDown = true;
+                track.classList.add('dragging');
+                startX = e.pageX - track.offsetLeft;
+                scrollLeft = track.scrollLeft;
+            });
+            track.addEventListener('mouseleave', () => {
+                isDown = false;
+                track.classList.remove('dragging');
+            });
+            track.addEventListener('mouseup', () => {
+                isDown = false;
+                track.classList.remove('dragging');
+            });
+            track.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - track.offsetLeft;
+                const walk = (x - startX) * 1.5;
+                track.scrollLeft = scrollLeft - walk;
+            });
+        }
+
+        // =================================================================
+        // 13. آمار با انیمیشن شمارش (با سافیکس +)
+        // =================================================================
+        function animateStats() {
+            const statBoxes = document.querySelectorAll('.stat-box');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const statNum = entry.target.querySelector('.stat-number');
+                        if (statNum && !statNum.dataset.counted) {
+                            statNum.dataset.counted = 'true';
+                            const target = parseInt(statNum.dataset.target);
+                            const suffix = statNum.dataset.suffix || '';
+                            let current = 0;
+                            const duration = 2000; // 2 ثانیه
+                            const steps = 40;
+                            const step = Math.ceil(target / steps);
+                            let count = 0;
+                            const interval = setInterval(() => {
+                                count++;
+                                current += step;
+                                if (current >= target) {
+                                    current = target;
+                                    clearInterval(interval);
+                                }
+                                statNum.textContent = current.toLocaleString() + suffix;
+                            }, duration / steps);
+                        }
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statBoxes.forEach(box => observer.observe(box));
+        }
+
+        // =================================================================
+        // 14. عدد تصادفی برای کاربران آنلاین (۵ تا ۴۵)
+        // =================================================================
+        function setRandomOrders() {
+            const el = document.getElementById('randomOrders');
+            const randomNum = Math.floor(Math.random() * 41) + 5; // 5 تا 45
+            el.dataset.target = randomNum;
+            el.dataset.suffix = '+';
+            el.textContent = '0+';
+        }
+
+        // =================================================================
+        // 15. اجرا در زمان بارگذاری
+        // =================================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            loadImages();
+            renderServices();
+            renderTeamGallery();
+            initGalleryDrag();
+            setRandomOrders();
+            
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            fadeElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+            
+            // آمار بعد از ۱ ثانیه
+            setTimeout(animateStats, 1000);
+        });
+    </script>
+</body>
+</html>

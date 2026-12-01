@@ -1,0 +1,6 @@
+{
+  "name": "زرین‌اکزم | Zarinxam",
+  "description": "مؤسسه آموزشی و پژوهشی پیشرو زرین‌اکزم — کف قیمت، سقف موفقیت؛ خدمات آزمون‌یار، تألیف جزوات تخصصی، مقالات علمی، پایان‌نامه، پروژه‌های دانشگاهی و صدور فاکتور آنلاین.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
